@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cghbs12vc23t6"]
+
+[ext_resource type="Texture2D" uid="uid://b25wlnxixsoow" path="res://place.png" id="2_448jy"]
+[ext_resource type="Script" uid="uid://bgbv6opkvo0ft" path="res://place.gd" id="2_hcg76"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_h4hl8"]
+font_size = 40
+font_color = Color(0.21950102, 0.21950102, 0.21950102, 1)
+
+[node name="Place" type="Node2D" unique_id=383018047]
+script = ExtResource("2_hcg76")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=904323680]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_448jy")
+
+[node name="Label" type="Label" parent="." unique_id=2024335730]
+offset_left = -35.0
+offset_top = -114.0
+offset_right = 32.0
+offset_bottom = -59.0
+text = "P2"
+label_settings = SubResource("LabelSettings_h4hl8")
+horizontal_alignment = 1
+vertical_alignment = 1

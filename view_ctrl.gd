@@ -1,0 +1,70 @@
+extends Node
+class_name ViewCtrl
+
+@onready var vp: SubViewport = get_viewport() as SubViewport
+@export var position: Vector2 = Vector2(0, 0):
+	set(val):
+		position = val
+		_on_position_changed()
+@export var zoom: float = 1.0:
+	set(val):
+		if is_zero_approx(val) or val < 0 or val > zoom_max or val < zoom_min:
+			return
+		zoom = val
+		_on_zoom_changed()
+@export var mouse_zoom_step: float = 0.1
+@export var zoom_max: float = 10
+@export var zoom_min: float = 0.1
+@export var area_bounds: Rect2 = Rect2(-100, -100, 200, 200)
+
+func _ready() -> void:
+	_window_size_changed()
+	vp.size_2d_override_stretch = true
+	vp.msaa_2d = Viewport.MSAA_2X
+	get_window().size_changed.connect(_window_size_changed)
+	_on_zoom_changed()
+	_on_position_changed()
+
+func vp_size() -> Vector2:
+	return Vector2(vp.size_2d_override)
+
+func vp_rect() -> Rect2:
+	var sz = vp_size()
+	return Rect2(position - sz / 2, sz)
+
+func _process(delta: float) -> void:
+	pass
+
+func _window_size_changed() -> void:
+	vp.size = get_window().size
+	_on_zoom_changed()
+
+func _on_position_changed() -> void:
+	vp.canvas_transform = Transform2D.IDENTITY.translated(-position + vp_size() / 2)
+
+func _on_zoom_changed() -> void:
+	vp.size_2d_override = vp.size / zoom
+	_on_position_changed()
+
+func _mouse_pos_rel() -> Vector2:
+	return vp.get_mouse_position() / vp_size()
+
+func mouse_zoom_in() -> void:
+	var z = zoom * (1 + mouse_zoom_step)
+	if z > zoom_max:
+		return
+	
+	zoom = z
+	var rel = _mouse_pos_rel() - Vector2(0.5, 0.5)
+	position += rel * (vp_size() * mouse_zoom_step)
+
+func mouse_zoom_out() -> void:
+	var z = zoom / (1 + mouse_zoom_step)
+	if z < zoom_min:
+		return
+	
+	var rel = _mouse_pos_rel() - Vector2(0.5, 0.5)
+	position -= rel * (vp_size() * mouse_zoom_step)
+	zoom = z
+	
+	# TODO: Limit zoom out to area_bounds
