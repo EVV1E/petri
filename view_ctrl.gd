@@ -32,6 +32,10 @@ func vp_rect() -> Rect2:
 	var sz = vp_size()
 	return Rect2(position - sz / 2, sz)
 
+func _vp_rect_for_params(pos: Vector2, z: float) -> Rect2:
+	var sz = Vector2(vp.size / z)
+	return Rect2(pos - sz / 2, sz)
+
 func _process(delta: float) -> void:
 	pass
 
@@ -49,6 +53,20 @@ func _on_zoom_changed() -> void:
 func _mouse_pos_rel() -> Vector2:
 	return vp.get_mouse_position() / vp_size()
 
+func _bound_zoom_params() -> float:
+	var lt = area_bounds.position
+	var rb = lt + area_bounds.size
+	var min_dist_x = min( # minimum dist to outline of area bounds (x-dir)
+		abs(lt.x - position.x),
+		abs(rb.x - position.x),
+	)
+	var min_dist_y = min( # minimum dist to outline of area bounds (y-dir)
+		abs(lt.y - position.y),
+		abs(rb.y - position.y),
+	)
+	var min_zoom_xy = Vector2(vp.size) / (2 * Vector2(min_dist_x, min_dist_y))
+	return max(min_zoom_xy.x, min_zoom_xy.y)
+
 func mouse_zoom_in() -> void:
 	var z = zoom * (1 + mouse_zoom_step)
 	if z > zoom_max:
@@ -64,7 +82,11 @@ func mouse_zoom_out() -> void:
 		return
 	
 	var rel = _mouse_pos_rel() - Vector2(0.5, 0.5)
-	position -= rel * (vp_size() * mouse_zoom_step)
-	zoom = z
+	var npos = position - rel * (vp_size() * mouse_zoom_step)
 	
-	# TODO: Limit zoom out to area_bounds
+	var view = _vp_rect_for_params(npos, z)
+	if area_bounds.encloses(view):
+		position = npos
+		zoom = z
+	else:
+		zoom = _bound_zoom_params()
