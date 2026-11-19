@@ -16,7 +16,7 @@ height = 1
 [node name="Diagram" type="Node" unique_id=1444703970]
 
 [node name="Area" type="Sprite2D" parent="." unique_id=1742777756]
-scale = Vector2(4000, 2500)
+scale = Vector2(40000, 25000)
 texture = SubResource("GradientTexture2D_h4hl8")
 
 [node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("view")]
@@ -25,7 +25,7 @@ view = NodePath("../ViewCtrl")
 
 [node name="ViewCtrl" type="Node" parent="." unique_id=1709918106]
 script = ExtResource("2_jwkgq")
-area_bounds = Rect2(-2000, -1250, 4000, 2500)
+area_bounds = Rect2(-20000, -12500, 40000, 25000)
 
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
 position = Vector2(-0.00024414063, 0)
