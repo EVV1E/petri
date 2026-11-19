@@ -16,6 +16,10 @@ class_name ViewCtrl
 @export var zoom_max: float = 10
 @export var zoom_min: float = 0.1
 @export var area_bounds: Rect2 = Rect2(-100, -100, 200, 200)
+@export var enable_area_bounds: bool = true
+
+enum ZoomType { VIEWPORT_SIZE, CANVAS_SCALE }
+@export var zoom_type: ZoomType = ZoomType.VIEWPORT_SIZE
 
 func _ready() -> void:
 	_window_size_changed()
@@ -26,7 +30,7 @@ func _ready() -> void:
 	_on_position_changed()
 
 func vp_size() -> Vector2:
-	return Vector2(vp.size_2d_override)
+	return Vector2(vp.size) / zoom
 
 func vp_rect() -> Rect2:
 	var sz = vp_size()
@@ -43,15 +47,30 @@ func _window_size_changed() -> void:
 	vp.size = get_window().size
 	_on_zoom_changed()
 
+func _build_transform():
+	var transf = Transform2D.IDENTITY
+	transf = transf.translated(-position + vp_size() / 2)
+	if zoom_type == ZoomType.CANVAS_SCALE:
+		transf = transf.scaled(Vector2(zoom, zoom))
+	vp.canvas_transform = transf
+
 func _on_position_changed() -> void:
-	vp.canvas_transform = Transform2D.IDENTITY.translated(-position + vp_size() / 2)
+	_build_transform()
 
 func _on_zoom_changed() -> void:
-	vp.size_2d_override = vp.size / zoom
-	_on_position_changed()
+	if zoom_type == ZoomType.VIEWPORT_SIZE:
+		vp.size_2d_override = vp.size / zoom
+	else:
+		vp.size_2d_override = vp.size
+	_build_transform()
+
+func mouse_world_position() -> Vector2:
+	return vp.canvas_transform.affine_inverse() * vp.get_mouse_position()
 
 func _mouse_pos_rel() -> Vector2:
-	return vp.get_mouse_position() / vp_size()
+	var m_world = mouse_world_position()
+	var m_rel = m_world - position + vp_size() / 2
+	return m_rel / Vector2(vp_size())
 
 func _bound_zoom_params() -> float:
 	var lt = area_bounds.position
@@ -85,7 +104,7 @@ func mouse_zoom_out() -> void:
 	var npos = position - rel * (vp_size() * mouse_zoom_step)
 	
 	var view = _vp_rect_for_params(npos, z)
-	if area_bounds.encloses(view):
+	if area_bounds.encloses(view) or !enable_area_bounds:
 		position = npos
 		zoom = z
 	else:

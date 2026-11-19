@@ -23,9 +23,8 @@ func _input(event: InputEvent) -> void:
 		elif event.keycode == Key.KEY_S and event.pressed:
 			view.position.y += 50
 		elif event.keycode == Key.KEY_E and event.pressed:
-			var vp = get_viewport()
 			var place: Place = place_scene.instantiate()
-			place.position = vp.canvas_transform.affine_inverse() * vp.get_mouse_position()
+			place.position = view.mouse_world_position()
 			place.markers = randi() % 10
 			add_child(place)
 			places.push_back(place)
