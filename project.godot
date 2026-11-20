@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 window/quality/msaa_2d=0
 window/quality/screen_space_aa=0
 
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

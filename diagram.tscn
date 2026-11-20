@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://calnvpt23b5lt"]
 
 [ext_resource type="PackedScene" uid="uid://cghbs12vc23t6" path="res://place.tscn" id="1_8ts4w"]
-[ext_resource type="Script" uid="uid://dgy4a4e1kogau" path="res://view_ctrl.gd" id="2_jwkgq"]
 [ext_resource type="Script" uid="uid://lf4hnaly2x12" path="res://interact_ctrl.gd" id="2_kqfiv"]
+[ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://camera_ctrl.gd" id="3_kqfiv"]
 
 [sub_resource type="Gradient" id="Gradient_kqfiv"]
 offsets = PackedFloat32Array(0)
@@ -19,14 +19,13 @@ height = 1
 scale = Vector2(40000, 25000)
 texture = SubResource("GradientTexture2D_h4hl8")
 
-[node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("view")]
+[node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("camera")]
 script = ExtResource("2_kqfiv")
-view = NodePath("../ViewCtrl")
-
-[node name="ViewCtrl" type="Node" parent="." unique_id=1709918106]
-script = ExtResource("2_jwkgq")
-area_bounds = Rect2(-20000, -12500, 40000, 25000)
+camera = NodePath("../Camera")
 
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
 position = Vector2(-0.00024414063, 0)
 scale = Vector2(0.99999994, 1)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=623373171]
+script = ExtResource("3_kqfiv")
