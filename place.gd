@@ -3,23 +3,27 @@
 extends Node2D
 class_name Place
 
-@onready var initial_scale = $Sprite2D.scale
+const RADIUS: float = 64
 @export_range(0, 99, 1, "or_greater") var markers: int = 0:
 	set(val):
 		markers = val
 		queue_redraw()
+var size_mod: float = 1
 
 func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	#$Sprite2D.scale = initial_scale * (1 + 0.05 * sin(Time.get_ticks_msec() / 400.0))
+	#size_mod = 1 + 0.05 * sin(Time.get_ticks_msec() / 400.0)
+	#queue_redraw()
 	pass
 
 func _draw() -> void:
 	var font = ThemeDB.fallback_font
 	const dot_size = 10
 	const dot_radius = 35
+	
+	draw_circle(Vector2(0, 0), RADIUS * size_mod, Color.GREEN, false, 7, true)
 	
 	if markers == 1:
 		draw_circle(Vector2(0, 0), dot_size, Color.BLACK)
