@@ -51,4 +51,4 @@ func _draw() -> void:
 
 func _draw_token(place: Vector2):
 	const dot_size = 10
-	draw_circle(place, dot_size, Color.BLACK, true, -1, true)
+	draw_circle(place, dot_size, Color.BLACK, true, -1, false)

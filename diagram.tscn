@@ -42,6 +42,7 @@ position = Vector2(440, 28)
 
 [node name="Place3" parent="." unique_id=64258873 instance=ExtResource("1_8ts4w")]
 position = Vector2(231, 245)
+markers = 3
 
 [node name="Camera" type="Camera2D" parent="." unique_id=623373171]
 script = ExtResource("3_kqfiv")
