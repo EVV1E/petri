@@ -3,9 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://cghbs12vc23t6" path="res://place.tscn" id="1_8ts4w"]
 [ext_resource type="Script" uid="uid://lf4hnaly2x12" path="res://interact_ctrl.gd" id="2_kqfiv"]
 [ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://camera_ctrl.gd" id="3_kqfiv"]
-[ext_resource type="Script" uid="uid://b371hydbtnmaf" path="res://arc.gd" id="4_cne5n"]
-[ext_resource type="Script" uid="uid://cih0p6iteajf5" path="res://token.gd" id="4_jwkgq"]
-[ext_resource type="Script" uid="uid://hrrjkwywk4xt" path="res://arc_tween.gd" id="6_xxysl"]
+[ext_resource type="PackedScene" uid="uid://cjg3n6bnqfbv1" path="res://arc.tscn" id="4_jwkgq"]
+[ext_resource type="PackedScene" uid="uid://ceyx7gjmemhu3" path="res://arc_tween.tscn" id="5_cne5n"]
 
 [sub_resource type="Gradient" id="Gradient_kqfiv"]
 offsets = PackedFloat32Array(0)
@@ -15,12 +14,6 @@ colors = PackedColorArray(1, 1, 1, 1)
 gradient = SubResource("Gradient_kqfiv")
 width = 1
 height = 1
-
-[sub_resource type="Curve2D" id="Curve2D_xxysl"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -179, 139, -154.75, 27.75, 154.75, -27.75, 140, -66, 0, 0, 0, 0, 440, 28)
-}
-point_count = 3
 
 [node name="Diagram" type="Node" unique_id=1444703970]
 
@@ -34,11 +27,11 @@ script = ExtResource("2_kqfiv")
 camera = NodePath("../Camera")
 
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
-position = Vector2(-179, 139)
+position = Vector2(-261, -49)
 scale = Vector2(0.99999994, 1)
 
 [node name="Place2" parent="." unique_id=844755061 instance=ExtResource("1_8ts4w")]
-position = Vector2(440, 28)
+position = Vector2(329, -395)
 
 [node name="Place3" parent="." unique_id=64258873 instance=ExtResource("1_8ts4w")]
 position = Vector2(231, 245)
@@ -47,22 +40,9 @@ markers = 3
 [node name="Camera" type="Camera2D" parent="." unique_id=623373171]
 script = ExtResource("3_kqfiv")
 
-[node name="Arc" type="Path2D" parent="." unique_id=1676070970 node_paths=PackedStringArray("start", "end")]
-z_index = -1
-position = Vector2(0, 1)
-curve = SubResource("Curve2D_xxysl")
-script = ExtResource("4_cne5n")
+[node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
 start = NodePath("../Place")
 end = NodePath("../Place2")
 
-[node name="Token" type="PathFollow2D" parent="Arc" unique_id=747087660]
-position = Vector2(-105.55113, 69.91763)
-rotation = -1.5706025
-progress = 100.881714
-rotates = false
-loop = false
-script = ExtResource("4_jwkgq")
-
-[node name="Tween" type="Node2D" parent="Arc" unique_id=1892358273]
-position = Vector2(140, -66)
-script = ExtResource("6_xxysl")
+[node name="ArcTween" parent="Arc" unique_id=1822594573 instance=ExtResource("5_cne5n")]
+position = Vector2(221, 41)

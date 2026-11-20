@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cjg3n6bnqfbv1"]
+
+[ext_resource type="Script" uid="uid://b371hydbtnmaf" path="res://arc.gd" id="1_kg68m"]
+[ext_resource type="Script" uid="uid://cih0p6iteajf5" path="res://token.gd" id="2_w5ovk"]
+
+[sub_resource type="Curve2D" id="Curve2D_hjlpm"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, -25, 0, 25, 0, 50, 0, 0, 0, 0, 0, 100, 0)
+}
+point_count = 3
+
+[node name="Arc" type="Node2D" unique_id=1646489376]
+z_index = -1
+script = ExtResource("1_kg68m")
+
+[node name="Path" type="Path2D" parent="." unique_id=942772525]
+curve = SubResource("Curve2D_hjlpm")
+
+[node name="Token" type="PathFollow2D" parent="Path" unique_id=347542549]
+rotation = -1.5706025
+rotates = false
+loop = false
+script = ExtResource("2_w5ovk")
