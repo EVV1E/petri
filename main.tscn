@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbkxgtqq5un61"]
 
-[ext_resource type="PackedScene" uid="uid://calnvpt23b5lt" path="res://diagram.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://calnvpt23b5lt" path="res://diagram/diagram.tscn" id="1_ig7tw"]
 
 [node name="Main Scene" type="Node2D" unique_id=11498450]
 

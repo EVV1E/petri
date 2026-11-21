@@ -10,7 +10,7 @@ enum InteractMode {SELECT, PUT_PLACE}
 var mode: InteractMode
 @onready var place_vis: Node2D = $PlaceVis
 @onready var place_sel: Node2D = $PlaceSel
-@onready var place_scene = preload("res://place.tscn")
+@onready var place_scene = preload("res://diagram/place/place.tscn")
 
 func _ready() -> void:
 	pass

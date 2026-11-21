@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://calnvpt23b5lt"]
 
-[ext_resource type="PackedScene" uid="uid://cghbs12vc23t6" path="res://place.tscn" id="1_8ts4w"]
-[ext_resource type="Script" uid="uid://lf4hnaly2x12" path="res://interact_ctrl.gd" id="2_kqfiv"]
-[ext_resource type="Script" uid="uid://cxn2awd3wlxu" path="res://place_vis.gd" id="2_xxysl"]
-[ext_resource type="Script" uid="uid://7rqdn6dduo7t" path="res://place_sel.gd" id="3_hpnak"]
-[ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://camera_ctrl.gd" id="3_kqfiv"]
-[ext_resource type="PackedScene" uid="uid://cjg3n6bnqfbv1" path="res://arc.tscn" id="4_jwkgq"]
-[ext_resource type="PackedScene" uid="uid://ceyx7gjmemhu3" path="res://arc_tween.tscn" id="5_cne5n"]
+[ext_resource type="Script" uid="uid://lf4hnaly2x12" path="res://diagram/controller/interact_ctrl.gd" id="1_3bde4"]
+[ext_resource type="PackedScene" uid="uid://cghbs12vc23t6" path="res://diagram/place/place.tscn" id="1_8ts4w"]
+[ext_resource type="Script" uid="uid://cxn2awd3wlxu" path="res://diagram/controller/place_vis.gd" id="2_rko8e"]
+[ext_resource type="Script" uid="uid://7rqdn6dduo7t" path="res://diagram/controller/place_sel.gd" id="3_d0fdd"]
+[ext_resource type="PackedScene" uid="uid://cjg3n6bnqfbv1" path="res://diagram/arc/arc.tscn" id="4_jwkgq"]
+[ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://diagram/controller/camera_ctrl.gd" id="5_5dqu6"]
+[ext_resource type="PackedScene" uid="uid://ceyx7gjmemhu3" path="res://diagram/arc/arc_tween.tscn" id="5_cne5n"]
 
 [sub_resource type="Gradient" id="Gradient_kqfiv"]
 offsets = PackedFloat32Array(0)
@@ -25,7 +25,7 @@ scale = Vector2(40000, 25000)
 texture = SubResource("GradientTexture2D_h4hl8")
 
 [node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("places", "arcs", "camera")]
-script = ExtResource("2_kqfiv")
+script = ExtResource("1_3bde4")
 places = [NodePath("../Place"), NodePath("../Place2"), NodePath("../Place3")]
 arcs = [NodePath("../Arc")]
 camera = NodePath("../Camera")
@@ -33,12 +33,12 @@ camera = NodePath("../Camera")
 [node name="PlaceVis" type="Node2D" parent="InteractCtrl" unique_id=747255033]
 visible = false
 z_index = 2
-script = ExtResource("2_xxysl")
+script = ExtResource("2_rko8e")
 
 [node name="PlaceSel" type="Node2D" parent="InteractCtrl" unique_id=228933088]
 visible = false
 z_index = 1
-script = ExtResource("3_hpnak")
+script = ExtResource("3_d0fdd")
 
 [node name="ArcSel" type="Node2D" parent="InteractCtrl" unique_id=819161207]
 
@@ -54,7 +54,7 @@ position = Vector2(231, 245)
 markers = 3
 
 [node name="Camera" type="Camera2D" parent="." unique_id=623373171]
-script = ExtResource("3_kqfiv")
+script = ExtResource("5_5dqu6")
 
 [node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
 start = NodePath("../Place")
