@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://7rqdn6dduo7t" path="res://diagram/controller/place_sel.gd" id="3_d0fdd"]
 [ext_resource type="PackedScene" uid="uid://cjg3n6bnqfbv1" path="res://diagram/arc/arc.tscn" id="4_jwkgq"]
 [ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://diagram/controller/camera_ctrl.gd" id="5_5dqu6"]
-[ext_resource type="PackedScene" uid="uid://ceyx7gjmemhu3" path="res://diagram/arc/arc_tween.tscn" id="5_cne5n"]
+[ext_resource type="Script" uid="uid://hrrjkwywk4xt" path="res://diagram/arc/arc_tween.gd" id="7_3bde4"]
 
 [sub_resource type="Gradient" id="Gradient_kqfiv"]
 offsets = PackedFloat32Array(0)
@@ -60,5 +60,7 @@ script = ExtResource("5_5dqu6")
 start = NodePath("../Place")
 end = NodePath("../Place2")
 
-[node name="ArcTween" parent="Arc" unique_id=1822594573 instance=ExtResource("5_cne5n")]
+[node name="ArcTween" type="Node2D" parent="Arc" unique_id=1475054193]
 position = Vector2(221, 41)
+script = ExtResource("7_3bde4")
+metadata/_custom_type_script = "uid://hrrjkwywk4xt"
