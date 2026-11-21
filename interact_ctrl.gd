@@ -9,6 +9,7 @@ enum InteractMode {SELECT, PUT_PLACE}
 
 var mode: InteractMode
 @onready var place_vis: Node2D = $PlaceVis
+@onready var place_sel: Node2D = $PlaceSel
 @onready var place_scene = preload("res://place.tscn")
 
 func _ready() -> void:
@@ -26,8 +27,7 @@ func switch_mode(n: InteractMode):
 	if old == InteractMode.PUT_PLACE:
 		place_vis.visible = false
 	elif old == InteractMode.SELECT:
-		for p in places:
-			p.hovered = false
+		place_sel.visible = false
 	
 	if mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
@@ -50,8 +50,11 @@ func _input(event: InputEvent) -> void:
 			place_vis.position = mpos
 		if mode == InteractMode.SELECT:
 			var h = get_place_under(mpos)
-			for place in places:
-				place.hovered = place == h
+			if h != null:
+				place_sel.visible = true
+				place_sel.position = h.position
+			else:
+				place_sel.visible = false
 	elif event is InputEventKey:
 		if event.keycode == Key.KEY_E and event.pressed:
 			switch_mode(InteractMode.PUT_PLACE)
@@ -59,7 +62,7 @@ func _input(event: InputEvent) -> void:
 			switch_mode(InteractMode.SELECT)
 
 func get_place_under(pos: Vector2) -> Place:
-	return places.filter(func(p: Place): return p.intersect(pos)).pop_front()
+	return places.filter(func(p: Place): return p.intersect_box(pos)).pop_front()
 
 func spawn_place():
 	var place: Place = place_scene.instantiate()

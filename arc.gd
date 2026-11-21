@@ -55,7 +55,8 @@ func rebuild_curve():
 	queue_redraw()
 
 func _draw() -> void:
-	draw_polyline(path.curve.get_baked_points(), Color.GREEN, 5)
+	var points: PackedVector2Array = path.curve.get_baked_points()
+	draw_polyline(points, Color.GREEN, 5)
 	_draw_arrow()
 
 func _draw_arrow():
