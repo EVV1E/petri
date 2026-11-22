@@ -39,7 +39,7 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	var font = ThemeDB.fallback_font
-	const dot_radius = 40
+	const dot_radius = 35
 	
 	var color = Color.GREEN
 	if hovered:
@@ -76,7 +76,7 @@ func _draw_label():
 	draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_CENTER, -1, size, color)
 
 func _draw_token(place: Vector2):
-	const dot_size = 10
+	const dot_size = 15
 	draw_circle(place, dot_size, Color.BLACK, true, -1, false)
 
 func intersect_box(pos: Vector2) -> bool:
