@@ -39,7 +39,7 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	var font = ThemeDB.fallback_font
-	const dot_radius = 35
+	const dot_radius = 40
 	
 	var color = Color.GREEN
 	if hovered:
@@ -56,8 +56,11 @@ func _draw() -> void:
 		for i in range(markers):
 			_draw_token(Vector2(dot_radius, 0).rotated(i * angle))
 	elif markers == 4:
-		for i in range(4):
-			_draw_token(Vector2(dot_radius, 0).rotated(i * PI / 2 + PI / 4))
+		const r = dot_radius / sqrt(2)
+		_draw_token(Vector2( r,  r))
+		_draw_token(Vector2( r, -r))
+		_draw_token(Vector2(-r, -r))
+		_draw_token(Vector2(-r,  r))
 	else:
 		const size = 80
 		var text = "%d" % markers
