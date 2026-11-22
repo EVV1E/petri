@@ -6,6 +6,8 @@ const RADIUS: float = 64
 const BOX_RADIUS: float = RADIUS * 1.25
 @export_range(0, 99, 1, "or_greater") var markers: int = 0:
 	set(val):
+		if val < 0:
+			return
 		markers = val
 		queue_redraw()
 var size_mod: float = 1

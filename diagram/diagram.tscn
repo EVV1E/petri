@@ -66,6 +66,7 @@ markers = 3
 [node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
 start = NodePath("../Place")
 end = NodePath("../Place2")
+weight = 3
 
 [node name="ArcTween" type="Node2D" parent="Arc" unique_id=1225501858]
 position = Vector2(221, 41)

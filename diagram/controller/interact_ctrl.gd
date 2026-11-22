@@ -147,6 +147,16 @@ func _input(event: InputEvent) -> void:
 					delete_arc(selected)
 				selected = null
 				reset_selection_vis()
+			elif event.keycode == Key.KEY_UP and event.pressed:
+				if selected is Place:
+					selected.markers += 1
+				elif selected is Arc:
+					selected.weight += 1
+			elif event.keycode == Key.KEY_DOWN and event.pressed:
+				if selected is Place:
+					selected.markers -= 1
+				elif selected is Arc:
+					selected.weight -= 1
 		if event.keycode == Key.KEY_E and event.pressed:
 			switch_mode(InteractMode.PUT_PLACE)
 		elif event.keycode == Key.KEY_W and event.pressed:
@@ -214,6 +224,5 @@ func delete_place(place: Place):
 func spawn_place():
 	var place: Place = place_scene.instantiate()
 	place.position = camera.mouse_world_position()
-	place.markers = randi() % 10
 	add_sibling(place)
 	places.push_front(place)
