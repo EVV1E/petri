@@ -46,7 +46,7 @@ func _draw() -> void:
 		color = color.lightened(0.55)
 	
 	draw_circle(Vector2(0, 0), RADIUS * size_mod, Color.WHITE)
-	draw_circle(Vector2(0, 0), RADIUS * size_mod, color, false, 7, true)
+	draw_circle(Vector2(0, 0), RADIUS * size_mod, color, false, 7)
 	_draw_label()
 	
 	if markers == 1:
