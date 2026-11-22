@@ -23,6 +23,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func get_curve():
+	return path.curve
+
 func rebuild_curve():
 	if path == null:
 		return
@@ -68,3 +71,6 @@ func _draw_arrow():
 	var points = [ pos + off, pos + off.rotated(TAU / 3), pos + off.rotated(TAU / 3 * 2) ]
 	var color = Color.GREEN
 	draw_colored_polygon(points, color)
+
+func intersect(pos: Vector2) -> bool:
+	return (path.curve.get_closest_point(pos) - pos).length_squared() < 40 ** 2

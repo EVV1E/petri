@@ -10,6 +10,7 @@ enum InteractMode {SELECT, PUT_PLACE}
 var mode: InteractMode
 @onready var place_vis: Node2D = $PlaceVis
 @onready var place_sel: Node2D = $PlaceSel
+@onready var arc_sel: Node2D = $ArcSel
 @onready var place_scene = preload("res://diagram/place/place.tscn")
 
 func _ready() -> void:
@@ -28,6 +29,7 @@ func switch_mode(n: InteractMode):
 		place_vis.visible = false
 	elif old == InteractMode.SELECT:
 		place_sel.visible = false
+		arc_sel.visible = false
 	
 	if mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
@@ -49,12 +51,19 @@ func _input(event: InputEvent) -> void:
 		if mode == InteractMode.PUT_PLACE:
 			place_vis.position = mpos
 		if mode == InteractMode.SELECT:
-			var h = get_place_under(mpos)
-			if h != null:
+			var place = get_place_under(mpos)
+			var arc = get_arc_under(mpos)
+			if place != null:
 				place_sel.visible = true
-				place_sel.position = h.position
+				place_sel.position = place.position
 			else:
 				place_sel.visible = false
+			
+			if place == null and arc != null:
+				arc_sel.visible = true
+				arc_sel.curve = arc.get_curve()
+			else:
+				arc_sel.visible = false
 	elif event is InputEventKey:
 		if event.keycode == Key.KEY_E and event.pressed:
 			switch_mode(InteractMode.PUT_PLACE)
@@ -63,6 +72,9 @@ func _input(event: InputEvent) -> void:
 
 func get_place_under(pos: Vector2) -> Place:
 	return places.filter(func(p: Place): return p.intersect_box(pos)).pop_front()
+
+func get_arc_under(pos: Vector2) -> Arc:
+	return arcs.filter(func(a: Arc): return a.intersect(pos)).pop_front()
 
 func spawn_place():
 	var place: Place = place_scene.instantiate()
