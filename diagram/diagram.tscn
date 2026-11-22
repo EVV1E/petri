@@ -63,7 +63,7 @@ label = "P2"
 
 [node name="Place3" parent="." unique_id=64258873 instance=ExtResource("1_8ts4w")]
 position = Vector2(231, 245)
-markers = 3
+tokens = 3
 label = "P3"
 
 [node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]

@@ -4,11 +4,11 @@ class_name Place
 
 const RADIUS: float = 64
 const BOX_RADIUS: float = RADIUS * 1.25
-@export_range(0, 99, 1, "or_greater") var markers: int = 0:
+@export_range(0, 99, 1, "or_greater") var tokens: int = 0:
 	set(val):
 		if val < 0:
 			return
-		markers = val
+		tokens = val
 		queue_redraw()
 var size_mod: float = 1
 var last_pos: Vector2
@@ -49,13 +49,13 @@ func _draw() -> void:
 	draw_circle(Vector2(0, 0), RADIUS * size_mod, color, false, 7)
 	_draw_label()
 	
-	if markers == 1:
+	if tokens == 1:
 		_draw_token(Vector2(0, 0))
-	elif markers < 4:
-		var angle = TAU / markers
-		for i in range(markers):
+	elif tokens < 4:
+		var angle = TAU / tokens
+		for i in range(tokens):
 			_draw_token(Vector2(dot_radius, 0).rotated(i * angle))
-	elif markers == 4:
+	elif tokens == 4:
 		const r = dot_radius / sqrt(2)
 		_draw_token(Vector2( r,  r))
 		_draw_token(Vector2( r, -r))
@@ -63,7 +63,7 @@ func _draw() -> void:
 		_draw_token(Vector2(-r,  r))
 	else:
 		const size = 80
-		var text = "%d" % markers
+		var text = str(tokens)
 		var s = font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, size)
 		draw_string(font, Vector2(-s.x/2, s.y/4), text, HORIZONTAL_ALIGNMENT_CENTER, -1, size, Color.BLACK)
 
