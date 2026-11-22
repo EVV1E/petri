@@ -1,7 +1,7 @@
 extends Node
 class_name InteractCtrl
 
-enum InteractMode {SELECT, PUT_PLACE, GRAB_PLACE, GRAB_ARC}
+enum InteractMode {SELECT, PUT_PLACE, CONNECT_ARC, GRAB_PLACE, GRAB_ARC}
 
 @export var places: Array[Place]
 @export var arcs: Array[Arc]
@@ -11,7 +11,10 @@ var mode: InteractMode
 @onready var place_vis: Node2D = $PlaceVis
 @onready var place_sel: Node2D = $PlaceSel
 @onready var arc_sel: Node2D = $ArcSel
+@onready var arc_vis: Node2D = $ArcVis
+
 @onready var place_scene = preload("res://diagram/place/place.tscn")
+@onready var arc_scene = preload("res://diagram/arc/arc.tscn")
 
 var selected: Object = null
 
@@ -40,10 +43,14 @@ func switch_mode(n: InteractMode):
 		drag_start = Vector2.INF
 		selected = null
 		reset_selection_vis()
+		reset_hovered()
 	elif old == InteractMode.GRAB_PLACE:
 		grabbed_place = null
 	elif old == InteractMode.GRAB_ARC:
 		grabbed_arc = null
+	elif old == InteractMode.CONNECT_ARC:
+		dragged = null
+		arc_vis.visible = false
 	
 	if mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
@@ -60,6 +67,14 @@ func _input(event: InputEvent) -> void:
 		elif event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.PUT_PLACE:
 				spawn_place()
+			elif mode == InteractMode.CONNECT_ARC:
+				var mpos = camera.mouse_world_position()
+				var p = get_place_under(mpos)
+				if p != null:
+					dragged = p
+					arc_vis.visible = true
+					arc_vis.start = dragged
+					arc_vis.end_pos = mpos
 			elif mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
 				var h = get_object_under(mpos)
@@ -83,6 +98,13 @@ func _input(event: InputEvent) -> void:
 				elif selected is Arc:
 					arc_sel.visible = true
 					arc_sel.curve = selected.get_curve()
+			elif mode == InteractMode.CONNECT_ARC:
+				var mpos = camera.mouse_world_position()
+				var end = get_place_under(mpos)
+				if end != null:
+					connect_arc(dragged, end)
+				dragged = null
+				arc_vis.visible = false
 		elif event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			if mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
@@ -113,17 +135,22 @@ func _input(event: InputEvent) -> void:
 			move_place(grabbed_place, mpos)
 		elif mode == InteractMode.GRAB_ARC:
 			grabbed_arc.set_tween(mpos)
+		elif mode == InteractMode.CONNECT_ARC:
+			if dragged != null:
+				arc_vis.end_pos = mpos
 	elif event is InputEventKey:
 		if mode == InteractMode.SELECT:
-			if event.keycode == Key.KEY_E and event.pressed:
-				switch_mode(InteractMode.PUT_PLACE)
-			elif event.keycode == Key.KEY_BACKSPACE and event.pressed:
+			if event.keycode == Key.KEY_BACKSPACE and event.pressed:
 				if selected is Place:
 					delete_place(selected)
 				elif selected is Arc:
 					delete_arc(selected)
 				selected = null
 				reset_selection_vis()
+		if event.keycode == Key.KEY_E and event.pressed:
+			switch_mode(InteractMode.PUT_PLACE)
+		elif event.keycode == Key.KEY_W and event.pressed:
+			switch_mode(InteractMode.CONNECT_ARC)
 		elif event.keycode == Key.KEY_ESCAPE and event.pressed:
 			switch_mode(InteractMode.SELECT)
 
@@ -139,9 +166,27 @@ func get_object_under(pos: Vector2) -> Object:
 		return arc
 	return null
 
+func get_arc_connecting(start: Place, end: Place) -> Arc:
+	return arcs.filter(func(a: Arc): return a.start == start and a.end == end).pop_front()
+
+func connect_arc(start: Place, end: Place):
+	if get_arc_connecting(start, end) != null:
+		return
+	var arc: Arc = arc_scene.instantiate()
+	arc.start = start
+	arc.end = end
+	add_sibling(arc)
+	arcs.append(arc)
+
 func reset_selection_vis():
 	place_sel.visible = false
 	arc_sel.visible = false
+
+func reset_hovered():
+	for arc in arcs:
+		arc.hovered = false
+	for place in places:
+		place.hovered = false
 
 func get_place_under(pos: Vector2) -> Place:
 	return places.filter(func(p: Place): return p.intersect_box(pos)).pop_front()
@@ -168,5 +213,5 @@ func spawn_place():
 	var place: Place = place_scene.instantiate()
 	place.position = camera.mouse_world_position()
 	place.markers = randi() % 10
-	add_child(place)
+	add_sibling(place)
 	places.push_front(place)
