@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://calnvpt23b5lt"]
 
 [ext_resource type="Script" uid="uid://lf4hnaly2x12" path="res://diagram/controller/interact_ctrl.gd" id="1_3bde4"]
+[ext_resource type="Script" uid="uid://byh0dhiyel07y" path="res://diagram/diagram.gd" id="1_5dqu6"]
 [ext_resource type="PackedScene" uid="uid://cghbs12vc23t6" path="res://diagram/place/place.tscn" id="1_8ts4w"]
 [ext_resource type="Script" uid="uid://cxn2awd3wlxu" path="res://diagram/controller/place_vis.gd" id="2_rko8e"]
 [ext_resource type="Script" uid="uid://7rqdn6dduo7t" path="res://diagram/controller/place_sel.gd" id="3_d0fdd"]
@@ -19,17 +20,18 @@ gradient = SubResource("Gradient_kqfiv")
 width = 1
 height = 1
 
-[node name="Diagram" type="Node" unique_id=1444703970]
+[node name="Diagram" type="Node" unique_id=1444703970 node_paths=PackedStringArray("places", "arcs")]
+script = ExtResource("1_5dqu6")
+places = [NodePath("Place"), NodePath("Place2"), NodePath("Place3")]
+arcs = [NodePath("Arc"), NodePath("Arc2")]
 
 [node name="Area" type="Sprite2D" parent="." unique_id=1742777756]
 z_index = -1000
 scale = Vector2(40000, 25000)
 texture = SubResource("GradientTexture2D_h4hl8")
 
-[node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("places", "arcs", "camera")]
+[node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_3bde4")
-places = [NodePath("../Place"), NodePath("../Place2"), NodePath("../Place3")]
-arcs = [NodePath("../Arc"), NodePath("../Arc2")]
 camera = NodePath("../Camera")
 
 [node name="PlaceVis" type="Node2D" parent="InteractCtrl" unique_id=747255033]

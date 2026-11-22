@@ -3,8 +3,7 @@ class_name InteractCtrl
 
 enum InteractMode {SELECT, PUT_PLACE, CONNECT_ARC, GRAB_PLACE, GRAB_ARC}
 
-@export var places: Array[Place]
-@export var arcs: Array[Arc]
+@onready var diagram: Diagram = get_parent()
 @export var camera: CameraCtrl
 
 var mode: InteractMode
@@ -12,9 +11,6 @@ var mode: InteractMode
 @onready var place_sel: Node2D = $PlaceSel
 @onready var arc_sel: Node2D = $ArcSel
 @onready var arc_vis: Node2D = $ArcVis
-
-@onready var place_scene = preload("res://diagram/place/place.tscn")
-@onready var arc_scene = preload("res://diagram/arc/arc.tscn")
 
 var selected: Object = null
 
@@ -66,10 +62,10 @@ func _input(event: InputEvent) -> void:
 			camera.mouse_zoom_out()
 		elif event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.PUT_PLACE:
-				spawn_place()
+				diagram.spawn_place(camera.mouse_world_position())
 			elif mode == InteractMode.CONNECT_ARC:
 				var mpos = camera.mouse_world_position()
-				var p = get_place_under(mpos)
+				var p = diagram.get_place_under(mpos)
 				if p != null:
 					dragged = p
 					arc_vis.visible = true
@@ -100,15 +96,15 @@ func _input(event: InputEvent) -> void:
 					arc_sel.curve = selected.get_curve()
 			elif mode == InteractMode.CONNECT_ARC:
 				var mpos = camera.mouse_world_position()
-				var end = get_place_under(mpos)
+				var end = diagram.get_place_under(mpos)
 				if end != null:
-					connect_arc(dragged, end)
+					diagram.connect_arc(dragged, end)
 				dragged = null
 				arc_vis.visible = false
 		elif event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			if mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
-				var arc = get_arc_under(mpos)
+				var arc = diagram.get_arc_under(mpos)
 				if arc != null:
 					arc.remove_tween()
 					force_hover_update()
@@ -127,12 +123,12 @@ func _input(event: InputEvent) -> void:
 					switch_mode(InteractMode.GRAB_ARC)
 					return
 			var h = get_object_under(mpos)
-			for arc in arcs:
+			for arc in diagram.arcs:
 				arc.hovered = arc == h
-			for place in places:
+			for place in diagram.places:
 				place.hovered = place == h
 		elif mode == InteractMode.GRAB_PLACE:
-			move_place(grabbed_place, mpos)
+			diagram.move_place(grabbed_place, mpos)
 		elif mode == InteractMode.GRAB_ARC:
 			grabbed_arc.set_tween(mpos)
 		elif mode == InteractMode.CONNECT_ARC:
@@ -142,9 +138,9 @@ func _input(event: InputEvent) -> void:
 		if mode == InteractMode.SELECT:
 			if event.keycode == Key.KEY_BACKSPACE and event.pressed:
 				if selected is Place:
-					delete_place(selected)
+					diagram.delete_place(selected)
 				elif selected is Arc:
-					delete_arc(selected)
+					diagram.delete_arc(selected)
 				selected = null
 				reset_selection_vis()
 			elif event.keycode == Key.KEY_UP and event.pressed:
@@ -168,61 +164,20 @@ func force_hover_update(): # HACK: update hover with synthetic motion event
 	_input(InputEventMouseMotion.new())
 
 func get_object_under(pos: Vector2) -> Object:
-	var place = get_place_under(pos)
+	var place = diagram.get_place_under(pos)
 	if place != null:
 		return place
-	var arc = get_arc_under(pos)
+	var arc = diagram.get_arc_under(pos)
 	if arc != null:
 		return arc
 	return null
-
-func get_arc_connecting(start: Place, end: Place) -> Arc:
-	return arcs.filter(func(a: Arc): return a.start == start and a.end == end).pop_front()
-
-func connect_arc(start: Place, end: Place):
-	if start == end:
-		return
-	if get_arc_connecting(start, end) != null:
-		return
-	var arc: Arc = arc_scene.instantiate()
-	arc.start = start
-	arc.end = end
-	add_sibling(arc)
-	arcs.push_front(arc)
 
 func reset_selection_vis():
 	place_sel.visible = false
 	arc_sel.visible = false
 
 func reset_hovered():
-	for arc in arcs:
+	for arc in diagram.arcs:
 		arc.hovered = false
-	for place in places:
+	for place in diagram.places:
 		place.hovered = false
-
-func get_place_under(pos: Vector2) -> Place:
-	return places.filter(func(p: Place): return p.intersect_box(pos)).pop_front()
-
-func get_arc_under(pos: Vector2) -> Arc:
-	return arcs.filter(func(a: Arc): return a.intersect(pos)).pop_front()
-
-func move_place(place: Place, pos: Vector2):
-	place.position = pos
-
-func delete_arc(arc: Arc):
-	arcs = arcs.filter(func(a: Arc): return a != arc)
-	arc.queue_free()
-
-func delete_place(place: Place):
-	var d = arcs.filter(func(a: Arc): return a.start == place or a.end == place)
-	arcs = arcs.filter(func(a: Arc): return not (a in d))
-	d.map(func(a: Arc): a.queue_free())
-	
-	places = places.filter(func(p: Place): return p != place)
-	place.queue_free()
-
-func spawn_place():
-	var place: Place = place_scene.instantiate()
-	place.position = camera.mouse_world_position()
-	add_sibling(place)
-	places.push_front(place)
