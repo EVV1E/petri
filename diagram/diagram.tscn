@@ -55,13 +55,16 @@ script = ExtResource("5_d0fdd")
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
 position = Vector2(-261, -49)
 scale = Vector2(0.99999994, 1)
+label = "P1"
 
 [node name="Place2" parent="." unique_id=844755061 instance=ExtResource("1_8ts4w")]
 position = Vector2(329, -395)
+label = "P2"
 
 [node name="Place3" parent="." unique_id=64258873 instance=ExtResource("1_8ts4w")]
 position = Vector2(231, 245)
 markers = 3
+label = "P3"
 
 [node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
 start = NodePath("../Place")
@@ -74,7 +77,6 @@ script = ExtResource("7_3bde4")
 metadata/_custom_type_script = "uid://hrrjkwywk4xt"
 
 [node name="Arc2" parent="." unique_id=616651878 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
-position = Vector2(0, 2)
 start = NodePath("../Place3")
 end = NodePath("../Place2")
 

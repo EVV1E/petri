@@ -16,12 +16,15 @@ var hovered: bool = false:
 	set(val):
 		hovered = val
 		queue_redraw()
-@export var label: String = "P"
+@export var label: String = "P":
+	set(val):
+		label = val
+		queue_redraw()
 
 signal moved
 
 func _ready() -> void:
-	set_notify_transform(true)
+	set_notify_local_transform(true)
 
 func _process(delta: float) -> void:
 	#size_mod = 1 + 0.05 * sin(Time.get_ticks_msec() / 400.0)
@@ -29,7 +32,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSFORM_CHANGED:
+	if what == NOTIFICATION_LOCAL_TRANSFORM_CHANGED:
 		if !position.is_equal_approx(last_pos):
 			moved.emit()
 			last_pos = position
