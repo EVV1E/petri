@@ -114,8 +114,16 @@ func _input(event: InputEvent) -> void:
 		elif mode == InteractMode.GRAB_ARC:
 			grabbed_arc.set_tween(mpos)
 	elif event is InputEventKey:
-		if event.keycode == Key.KEY_E and event.pressed:
-			switch_mode(InteractMode.PUT_PLACE)
+		if mode == InteractMode.SELECT:
+			if event.keycode == Key.KEY_E and event.pressed:
+				switch_mode(InteractMode.PUT_PLACE)
+			elif event.keycode == Key.KEY_BACKSPACE and event.pressed:
+				if selected is Place:
+					delete_place(selected)
+				elif selected is Arc:
+					delete_arc(selected)
+				selected = null
+				reset_selection_vis()
 		elif event.keycode == Key.KEY_ESCAPE and event.pressed:
 			switch_mode(InteractMode.SELECT)
 
@@ -143,6 +151,18 @@ func get_arc_under(pos: Vector2) -> Arc:
 
 func move_place(place: Place, pos: Vector2):
 	place.position = pos
+
+func delete_arc(arc: Arc):
+	arcs = arcs.filter(func(a: Arc): return a != arc)
+	arc.queue_free()
+
+func delete_place(place: Place):
+	var d = arcs.filter(func(a: Arc): return a.start == place or a.end == place)
+	arcs = arcs.filter(func(a: Arc): return not (a in d))
+	d.map(func(a: Arc): a.queue_free())
+	
+	places = places.filter(func(p: Place): return p != place)
+	place.queue_free()
 
 func spawn_place():
 	var place: Place = place_scene.instantiate()
