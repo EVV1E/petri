@@ -12,6 +12,11 @@ const BOX_RADIUS: float = RADIUS * 1.25
 var size_mod: float = 1
 var last_pos: Vector2
 
+var hovered: bool = false:
+	set(val):
+		hovered = val
+		queue_redraw()
+
 signal moved
 
 func _ready() -> void:
@@ -33,6 +38,9 @@ func _draw() -> void:
 	const dot_radius = 35
 	
 	var color = Color.GREEN
+	if hovered:
+		color = color.lightened(0.55)
+	
 	draw_circle(Vector2(0, 0), RADIUS * size_mod, Color.WHITE)
 	draw_circle(Vector2(0, 0), RADIUS * size_mod, color, false, 7, true)
 	

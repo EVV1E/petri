@@ -13,6 +13,11 @@ var mode: InteractMode
 @onready var arc_sel: Node2D = $ArcSel
 @onready var place_scene = preload("res://diagram/place/place.tscn")
 
+var selected: Object = null
+
+var drag_start: Vector2 = Vector2.INF
+var dragged: Object = null
+
 var grabbed_place: Place = null
 var grabbed_arc: Arc = null
 
@@ -31,8 +36,10 @@ func switch_mode(n: InteractMode):
 	if old == InteractMode.PUT_PLACE:
 		place_vis.visible = false
 	elif old == InteractMode.SELECT:
-		place_sel.visible = false
-		arc_sel.visible = false
+		dragged = null
+		drag_start = Vector2.INF
+		selected = null
+		reset_selection_vis()
 	elif old == InteractMode.GRAB_PLACE:
 		grabbed_place = null
 	elif old == InteractMode.GRAB_ARC:
@@ -55,19 +62,27 @@ func _input(event: InputEvent) -> void:
 				spawn_place()
 			elif mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
-				var place = get_place_under(mpos)
-				var arc = get_arc_under(mpos)
-				if place != null:
-					grabbed_place = place
-					switch_mode(InteractMode.GRAB_PLACE)
-				elif arc != null:
-					grabbed_arc = arc
-					switch_mode(InteractMode.GRAB_ARC)
+				var h = get_object_under(mpos)
+				if h != null:
+					dragged = h
+					drag_start = mpos
 		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.GRAB_PLACE:
 				switch_mode(InteractMode.SELECT)
 			elif mode == InteractMode.GRAB_ARC:
 				switch_mode(InteractMode.SELECT)
+			elif mode == InteractMode.SELECT:
+				selected = dragged
+				dragged = null
+				drag_start = Vector2.INF
+				
+				reset_selection_vis()
+				if selected is Place:
+					place_sel.visible = true
+					place_sel.position = selected.position
+				elif selected is Arc:
+					arc_sel.visible = true
+					arc_sel.curve = selected.get_curve()
 		elif event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			if mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
@@ -80,19 +95,20 @@ func _input(event: InputEvent) -> void:
 		if mode == InteractMode.PUT_PLACE:
 			place_vis.position = mpos
 		elif mode == InteractMode.SELECT:
-			var place = get_place_under(mpos)
-			var arc = get_arc_under(mpos)
-			if place != null:
-				place_sel.visible = true
-				place_sel.position = place.position
-			else:
-				place_sel.visible = false
-			
-			if place == null and arc != null:
-				arc_sel.visible = true
-				arc_sel.curve = arc.get_curve()
-			else:
-				arc_sel.visible = false
+			if dragged != null and (mpos - drag_start).length_squared() > 10 ** 2:
+				if dragged is Place:
+					grabbed_place = dragged
+					switch_mode(InteractMode.GRAB_PLACE)
+					return
+				elif dragged is Arc:
+					grabbed_arc = dragged
+					switch_mode(InteractMode.GRAB_ARC)
+					return
+			var h = get_object_under(mpos)
+			for arc in arcs:
+				arc.hovered = arc == h
+			for place in places:
+				place.hovered = place == h
 		elif mode == InteractMode.GRAB_PLACE:
 			move_place(grabbed_place, mpos)
 		elif mode == InteractMode.GRAB_ARC:
@@ -105,6 +121,19 @@ func _input(event: InputEvent) -> void:
 
 func force_hover_update(): # HACK: update hover with synthetic motion event
 	_input(InputEventMouseMotion.new())
+
+func get_object_under(pos: Vector2) -> Object:
+	var place = get_place_under(pos)
+	if place != null:
+		return place
+	var arc = get_arc_under(pos)
+	if arc != null:
+		return arc
+	return null
+
+func reset_selection_vis():
+	place_sel.visible = false
+	arc_sel.visible = false
 
 func get_place_under(pos: Vector2) -> Place:
 	return places.filter(func(p: Place): return p.intersect_box(pos)).pop_front()

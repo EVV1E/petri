@@ -16,6 +16,10 @@ class_name Arc
 			end.moved.connect(rebuild_curve)
 		rebuild_curve()
 var tween: ArcTween = null
+var hovered: bool = false:
+	set(val):
+		hovered = val
+		queue_redraw()
 
 func _ready() -> void:
 	rebuild_curve()
@@ -73,18 +77,20 @@ func rebuild_curve():
 	queue_redraw()
 
 func _draw() -> void:
+	var color = Color.GREEN
+	if hovered:
+		color = color.lightened(0.55)
 	var points: PackedVector2Array = path.curve.get_baked_points()
-	draw_polyline(points, Color.GREEN, 5)
-	_draw_arrow()
+	draw_polyline(points, color, 5)
+	_draw_arrow(color)
 
-func _draw_arrow():
+func _draw_arrow(color: Color):
 	const size = 20
 	var curve = path.curve
 	var props = curve.sample_baked_with_rotation(curve.get_baked_length() / 2)
 	var pos = props.get_origin()
 	var off = props.x * size
 	var points = [ pos + off, pos + off.rotated(TAU / 3), pos + off.rotated(TAU / 3 * 2) ]
-	var color = Color.GREEN
 	draw_colored_polygon(points, color)
 
 func intersect(pos: Vector2) -> bool:
