@@ -26,6 +26,11 @@ func _process(delta: float) -> void:
 func get_curve():
 	return path.curve
 
+func move_tween(pos: Vector2):
+	if tween != null:
+		tween.position = pos
+		rebuild_curve()
+
 func rebuild_curve():
 	if path == null:
 		return

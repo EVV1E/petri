@@ -1,7 +1,7 @@
 extends Node
 class_name InteractCtrl
 
-enum InteractMode {SELECT, PUT_PLACE}
+enum InteractMode {SELECT, PUT_PLACE, GRAB_PLACE, GRAB_ARC}
 
 @export var places: Array[Place]
 @export var arcs: Array[Arc]
@@ -12,6 +12,9 @@ var mode: InteractMode
 @onready var place_sel: Node2D = $PlaceSel
 @onready var arc_sel: Node2D = $ArcSel
 @onready var place_scene = preload("res://diagram/place/place.tscn")
+
+var grabbed_place: Place = null
+var grabbed_arc: Arc = null
 
 func _ready() -> void:
 	pass
@@ -30,6 +33,10 @@ func switch_mode(n: InteractMode):
 	elif old == InteractMode.SELECT:
 		place_sel.visible = false
 		arc_sel.visible = false
+	elif old == InteractMode.GRAB_PLACE:
+		grabbed_place = null
+	elif old == InteractMode.GRAB_ARC:
+		grabbed_arc = null
 	
 	if mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
@@ -46,11 +53,26 @@ func _input(event: InputEvent) -> void:
 		elif event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.PUT_PLACE:
 				spawn_place()
+			elif mode == InteractMode.SELECT:
+				var mpos = camera.mouse_world_position()
+				var place = get_place_under(mpos)
+				var arc = get_arc_under(mpos)
+				if place != null:
+					grabbed_place = place
+					switch_mode(InteractMode.GRAB_PLACE)
+				elif arc != null:
+					grabbed_arc = arc
+					switch_mode(InteractMode.GRAB_ARC)
+		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			if mode == InteractMode.GRAB_PLACE:
+				switch_mode(InteractMode.SELECT)
+			elif mode == InteractMode.GRAB_ARC:
+				switch_mode(InteractMode.SELECT)
 	elif event is InputEventMouseMotion:
 		var mpos = camera.mouse_world_position()
 		if mode == InteractMode.PUT_PLACE:
 			place_vis.position = mpos
-		if mode == InteractMode.SELECT:
+		elif mode == InteractMode.SELECT:
 			var place = get_place_under(mpos)
 			var arc = get_arc_under(mpos)
 			if place != null:
@@ -64,6 +86,10 @@ func _input(event: InputEvent) -> void:
 				arc_sel.curve = arc.get_curve()
 			else:
 				arc_sel.visible = false
+		elif mode == InteractMode.GRAB_PLACE:
+			grabbed_place.position = mpos
+		elif mode == InteractMode.GRAB_ARC:
+			grabbed_arc.move_tween(mpos)
 	elif event is InputEventKey:
 		if event.keycode == Key.KEY_E and event.pressed:
 			switch_mode(InteractMode.PUT_PLACE)
