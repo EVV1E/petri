@@ -170,13 +170,15 @@ func get_arc_connecting(start: Place, end: Place) -> Arc:
 	return arcs.filter(func(a: Arc): return a.start == start and a.end == end).pop_front()
 
 func connect_arc(start: Place, end: Place):
+	if start == end:
+		return
 	if get_arc_connecting(start, end) != null:
 		return
 	var arc: Arc = arc_scene.instantiate()
 	arc.start = start
 	arc.end = end
 	add_sibling(arc)
-	arcs.append(arc)
+	arcs.push_front(arc)
 
 func reset_selection_vis():
 	place_sel.visible = false
