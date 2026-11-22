@@ -26,10 +26,20 @@ func _process(delta: float) -> void:
 func get_curve():
 	return path.curve
 
-func move_tween(pos: Vector2):
-	if tween != null:
-		tween.position = pos
-		rebuild_curve()
+func set_tween(pos: Vector2):
+	if tween == null:
+		tween = ArcTween.new()
+		tween.set_script("res://diagram/arc/arc_tween.gd")
+		add_child(tween)
+	tween.position = pos
+	rebuild_curve()
+
+func remove_tween():
+	if tween == null:
+		return
+	tween.queue_free()
+	tween = null
+	rebuild_curve()
 
 func rebuild_curve():
 	if path == null:
