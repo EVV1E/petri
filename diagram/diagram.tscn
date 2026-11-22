@@ -63,23 +63,24 @@ position = Vector2(329, -395)
 position = Vector2(231, 245)
 markers = 3
 
-[node name="Camera" type="Camera2D" parent="." unique_id=623373171]
-script = ExtResource("5_5dqu6")
-
 [node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
 start = NodePath("../Place")
 end = NodePath("../Place2")
 
-[node name="ArcTween" type="Node2D" parent="Arc" unique_id=1475054193]
+[node name="ArcTween" type="Node2D" parent="Arc" unique_id=1225501858]
 position = Vector2(221, 41)
 script = ExtResource("7_3bde4")
 metadata/_custom_type_script = "uid://hrrjkwywk4xt"
 
-[node name="Arc2" parent="." unique_id=1727780784 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
-start = NodePath("../Place2")
-end = NodePath("../Place3")
+[node name="Arc2" parent="." unique_id=616651878 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
+position = Vector2(0, 2)
+start = NodePath("../Place3")
+end = NodePath("../Place2")
 
-[node name="ArcTween" type="Node2D" parent="Arc2" unique_id=207293435]
-position = Vector2(7, 118)
+[node name="ArcTween2" type="Node2D" parent="Arc2" unique_id=2108614277]
+position = Vector2(7, 116)
 script = ExtResource("7_3bde4")
 metadata/_custom_type_script = "uid://hrrjkwywk4xt"
+
+[node name="Camera" type="Camera2D" parent="." unique_id=623373171]
+script = ExtResource("5_5dqu6")

@@ -3,6 +3,7 @@ extends Node2D
 class_name Arc
 
 @onready var path: Path2D = $Path
+
 @export var start: Place:
 	set(val):
 		start = val
