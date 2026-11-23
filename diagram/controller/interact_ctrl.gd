@@ -1,7 +1,7 @@
 extends Node
 class_name InteractCtrl
 
-enum InteractMode {SELECT, PUT_PLACE, CONNECT_ARC, GRAB_PLACE, GRAB_ARC}
+enum InteractMode {SELECT, PUT_PLACE, CONNECT_ARC, GRAB_VERTEX, GRAB_ARC}
 
 @onready var diagram: Diagram = get_parent()
 @export var camera: CameraCtrl
@@ -17,7 +17,7 @@ var selected: Object = null
 var drag_start: Vector2 = Vector2.INF
 var dragged: Object = null
 
-var grabbed_place: Place = null
+var grabbed_vertex: Vertex = null
 var grabbed_arc: Arc = null
 
 func _ready() -> void:
@@ -40,8 +40,8 @@ func switch_mode(n: InteractMode):
 		selected = null
 		reset_selection_vis()
 		reset_hovered()
-	elif old == InteractMode.GRAB_PLACE:
-		grabbed_place = null
+	elif old == InteractMode.GRAB_VERTEX:
+		grabbed_vertex = null
 	elif old == InteractMode.GRAB_ARC:
 		grabbed_arc = null
 	elif old == InteractMode.CONNECT_ARC:
@@ -65,9 +65,9 @@ func _input(event: InputEvent) -> void:
 				diagram.spawn_place(camera.mouse_world_position())
 			elif mode == InteractMode.CONNECT_ARC:
 				var mpos = camera.mouse_world_position()
-				var p = diagram.get_place_under(mpos)
-				if p != null:
-					dragged = p
+				var v = diagram.get_vertex_under(mpos)
+				if v != null:
+					dragged = v
 					arc_vis.visible = true
 					arc_vis.start = dragged
 					arc_vis.end_pos = mpos
@@ -78,7 +78,7 @@ func _input(event: InputEvent) -> void:
 					dragged = h
 					drag_start = mpos
 		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			if mode == InteractMode.GRAB_PLACE:
+			if mode == InteractMode.GRAB_VERTEX:
 				switch_mode(InteractMode.SELECT)
 			elif mode == InteractMode.GRAB_ARC:
 				switch_mode(InteractMode.SELECT)
@@ -91,12 +91,17 @@ func _input(event: InputEvent) -> void:
 				if selected is Place:
 					place_sel.visible = true
 					place_sel.position = selected.position
+				elif selected is Transition:
+					place_sel.visible = true
+					place_sel.position = selected.position
 				elif selected is Arc:
 					arc_sel.visible = true
 					arc_sel.curve = selected.get_curve()
 			elif mode == InteractMode.CONNECT_ARC:
+				if dragged == null:
+					return
 				var mpos = camera.mouse_world_position()
-				var end = diagram.get_place_under(mpos)
+				var end = diagram.get_vertex_under(mpos)
 				if end != null:
 					diagram.connect_arc(dragged, end)
 				dragged = null
@@ -114,9 +119,9 @@ func _input(event: InputEvent) -> void:
 			place_vis.position = mpos
 		elif mode == InteractMode.SELECT:
 			if dragged != null and (mpos - drag_start).length_squared() > 10 ** 2:
-				if dragged is Place:
-					grabbed_place = dragged
-					switch_mode(InteractMode.GRAB_PLACE)
+				if dragged is Vertex:
+					grabbed_vertex = dragged
+					switch_mode(InteractMode.GRAB_VERTEX)
 					return
 				elif dragged is Arc:
 					grabbed_arc = dragged
@@ -125,10 +130,12 @@ func _input(event: InputEvent) -> void:
 			var h = get_object_under(mpos)
 			for arc in diagram.arcs:
 				arc.hovered = arc == h
+			for transition in diagram.transitions:
+				transition.hovered = transition == h
 			for place in diagram.places:
 				place.hovered = place == h
-		elif mode == InteractMode.GRAB_PLACE:
-			diagram.move_place(grabbed_place, mpos)
+		elif mode == InteractMode.GRAB_VERTEX:
+			diagram.move_vertex(grabbed_vertex, mpos)
 		elif mode == InteractMode.GRAB_ARC:
 			grabbed_arc.set_tween(mpos)
 		elif mode == InteractMode.CONNECT_ARC:
@@ -137,8 +144,8 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey:
 		if mode == InteractMode.SELECT:
 			if event.keycode == Key.KEY_BACKSPACE and event.pressed:
-				if selected is Place:
-					diagram.delete_place(selected)
+				if selected is Vertex:
+					diagram.delete_vertex(selected)
 				elif selected is Arc:
 					diagram.delete_arc(selected)
 				selected = null
@@ -164,9 +171,9 @@ func force_hover_update(): # HACK: update hover with synthetic motion event
 	_input(InputEventMouseMotion.new())
 
 func get_object_under(pos: Vector2) -> Object:
-	var place = diagram.get_place_under(pos)
-	if place != null:
-		return place
+	var vertex = diagram.get_vertex_under(pos)
+	if vertex != null:
+		return vertex
 	var arc = diagram.get_arc_under(pos)
 	if arc != null:
 		return arc
@@ -181,3 +188,5 @@ func reset_hovered():
 		arc.hovered = false
 	for place in diagram.places:
 		place.hovered = false
+	for transition in diagram.transitions:
+		transition.hovered = false

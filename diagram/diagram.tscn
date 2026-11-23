@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://diagram/controller/camera_ctrl.gd" id="5_5dqu6"]
 [ext_resource type="Script" uid="uid://dwexcj7murny4" path="res://diagram/controller/arc_vis.gd" id="5_d0fdd"]
 [ext_resource type="Script" uid="uid://hrrjkwywk4xt" path="res://diagram/arc/arc_tween.gd" id="7_3bde4"]
+[ext_resource type="PackedScene" uid="uid://c0ohfw2aht5en" path="res://diagram/transition/transition.tscn" id="11_rbuua"]
 
 [sub_resource type="Gradient" id="Gradient_kqfiv"]
 offsets = PackedFloat32Array(0)
@@ -20,10 +21,11 @@ gradient = SubResource("Gradient_kqfiv")
 width = 1
 height = 1
 
-[node name="Diagram" type="Node" unique_id=1444703970 node_paths=PackedStringArray("places", "arcs")]
+[node name="Diagram" type="Node" unique_id=1444703970 node_paths=PackedStringArray("places", "transitions", "arcs")]
 script = ExtResource("1_5dqu6")
 places = [NodePath("Place"), NodePath("Place2"), NodePath("Place3")]
-arcs = [NodePath("Arc"), NodePath("Arc2")]
+transitions = [NodePath("Transition"), NodePath("Transition2")]
+arcs = [NodePath("Arc"), NodePath("Arc2"), NodePath("Arc3"), NodePath("Arc4")]
 
 [node name="Area" type="Sprite2D" parent="." unique_id=1742777756]
 z_index = -1000
@@ -55,37 +57,60 @@ z_index = 2
 script = ExtResource("5_d0fdd")
 
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
-position = Vector2(-261, -49)
+position = Vector2(-458, 70)
 scale = Vector2(0.99999994, 1)
 label = "P1"
 
 [node name="Place2" parent="." unique_id=844755061 instance=ExtResource("1_8ts4w")]
-position = Vector2(329, -395)
+position = Vector2(-314, -91)
 label = "P2"
 
 [node name="Place3" parent="." unique_id=64258873 instance=ExtResource("1_8ts4w")]
-position = Vector2(231, 245)
+position = Vector2(284, 189)
 tokens = 3
 label = "P3"
 
+[node name="Transition" parent="." unique_id=1742870910 instance=ExtResource("11_rbuua")]
+position = Vector2(-85, 196.00002)
+rotation = 0.27213892
+label = "T1"
+
+[node name="Transition2" parent="." unique_id=507719140 instance=ExtResource("11_rbuua")]
+position = Vector2(-99, -189)
+rotation = -0.35320505
+label = "T2"
+
 [node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
 start = NodePath("../Place")
-end = NodePath("../Place2")
+end = NodePath("../Transition")
 weight = 3
 
 [node name="ArcTween" type="Node2D" parent="Arc" unique_id=1225501858]
-position = Vector2(221, 41)
+position = Vector2(-317, 187)
 script = ExtResource("7_3bde4")
 metadata/_custom_type_script = "uid://hrrjkwywk4xt"
 
 [node name="Arc2" parent="." unique_id=616651878 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
-start = NodePath("../Place3")
-end = NodePath("../Place2")
+start = NodePath("../Transition")
+end = NodePath("../Place3")
 
 [node name="ArcTween2" type="Node2D" parent="Arc2" unique_id=2108614277]
-position = Vector2(7, 116)
+position = Vector2(102, 220)
 script = ExtResource("7_3bde4")
 metadata/_custom_type_script = "uid://hrrjkwywk4xt"
+
+[node name="Arc3" parent="." unique_id=1458930454 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
+start = NodePath("../Place2")
+end = NodePath("../Transition")
+
+[node name="ArcTween3" type="Node2D" parent="Arc3" unique_id=1840751210]
+position = Vector2(-264, 48)
+script = ExtResource("7_3bde4")
+metadata/_custom_type_script = "uid://hrrjkwywk4xt"
+
+[node name="Arc4" parent="." unique_id=1370405694 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
+start = NodePath("../Transition2")
+end = NodePath("../Place2")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=623373171]
 script = ExtResource("5_5dqu6")

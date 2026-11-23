@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c0ohfw2aht5en"]
+
+[ext_resource type="Script" uid="uid://bwaf6561imehf" path="res://diagram/transition/transition.gd" id="1_l5eje"]
+
+[node name="Transition" type="Node2D" unique_id=1742870910]
+script = ExtResource("1_l5eje")
+label = "T"

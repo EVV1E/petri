@@ -4,13 +4,13 @@ class_name Arc
 
 @onready var path: Path2D = $Path
 
-@export var start: Place:
+@export var start: Vertex:
 	set(val):
 		start = val
 		if start != null and !start.moved.is_connected(rebuild_curve):
 			start.moved.connect(rebuild_curve)
 		rebuild_curve()
-@export var end: Place:
+@export var end: Vertex:
 	set(val):
 		end = val
 		if end != null and !end.moved.is_connected(rebuild_curve):

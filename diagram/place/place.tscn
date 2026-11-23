@@ -4,3 +4,4 @@
 
 [node name="Place" type="Node2D" unique_id=383018047]
 script = ExtResource("1_q52lr")
+label = "P"

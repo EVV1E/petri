@@ -1,7 +1,7 @@
 @tool
 extends Node2D
 
-var start: Place = null:
+var start: Vertex = null:
 	set(val):
 		start = val
 		queue_redraw()
