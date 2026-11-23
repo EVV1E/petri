@@ -117,9 +117,9 @@ func _input(event: InputEvent) -> void:
 		elif event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			if mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
-				var arc = diagram.get_arc_under(mpos)
-				if arc != null:
-					arc.remove_tween()
+				var obj = get_object_under(mpos)
+				if obj is Arc:
+					obj.remove_tween()
 					force_hover_update()
 	elif event is InputEventMouseMotion:
 		var mpos = camera.mouse_world_position()
