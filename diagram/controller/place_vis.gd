@@ -7,4 +7,4 @@ func _ready() -> void:
 func _draw() -> void:
 	var color = Color.GREEN
 	color.a = 0.5
-	draw_circle(Vector2(0, 0), Place.RADIUS, color, false, 7, true)
+	draw_circle(Vector2(0, 0), Place.RADIUS, color, false, 7)

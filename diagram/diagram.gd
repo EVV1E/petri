@@ -71,3 +71,9 @@ func spawn_place(pos: Vector2):
 	place.position = pos
 	add_sibling(place)
 	places.push_front(place)
+
+func spawn_transition(pos: Vector2):
+	var transition: Transition = transition_scene.instantiate()
+	transition.position = pos
+	add_sibling(transition)
+	transitions.push_front(transition)

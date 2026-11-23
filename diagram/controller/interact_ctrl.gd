@@ -1,7 +1,7 @@
 extends Node
 class_name InteractCtrl
 
-enum InteractMode {SELECT, PUT_PLACE, CONNECT_ARC, GRAB_VERTEX, GRAB_ARC}
+enum InteractMode {SELECT, PUT_PLACE, PUT_TRANSITION, CONNECT_ARC, GRAB_VERTEX, GRAB_ARC}
 
 @onready var diagram: Diagram = get_parent()
 @export var camera: CameraCtrl
@@ -11,6 +11,7 @@ var mode: InteractMode
 @onready var place_sel: Node2D = $PlaceSel
 @onready var arc_sel: Node2D = $ArcSel
 @onready var arc_vis: Node2D = $ArcVis
+@onready var transition_vis: Node2D = $TransitionVis
 
 var selected: Object = null
 
@@ -34,6 +35,8 @@ func switch_mode(n: InteractMode):
 	
 	if old == InteractMode.PUT_PLACE:
 		place_vis.visible = false
+	elif old == InteractMode.PUT_TRANSITION:
+		transition_vis.visible = false
 	elif old == InteractMode.SELECT:
 		dragged = null
 		drag_start = Vector2.INF
@@ -51,6 +54,9 @@ func switch_mode(n: InteractMode):
 	if mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
 		place_vis.visible = true
+	elif mode == InteractMode.PUT_TRANSITION:
+		transition_vis.position = camera.mouse_world_position()
+		transition_vis.visible = true
 	
 	force_hover_update()
 
@@ -63,6 +69,8 @@ func _input(event: InputEvent) -> void:
 		elif event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.PUT_PLACE:
 				diagram.spawn_place(camera.mouse_world_position())
+			elif mode == InteractMode.PUT_TRANSITION:
+				diagram.spawn_transition(camera.mouse_world_position())
 			elif mode == InteractMode.CONNECT_ARC:
 				var mpos = camera.mouse_world_position()
 				var v = diagram.get_vertex_under(mpos)
@@ -117,6 +125,8 @@ func _input(event: InputEvent) -> void:
 		var mpos = camera.mouse_world_position()
 		if mode == InteractMode.PUT_PLACE:
 			place_vis.position = mpos
+		elif mode == InteractMode.PUT_TRANSITION:
+			transition_vis.position = mpos
 		elif mode == InteractMode.SELECT:
 			if dragged != null and (mpos - drag_start).length_squared() > 10 ** 2:
 				if dragged is Vertex:
@@ -162,6 +172,8 @@ func _input(event: InputEvent) -> void:
 					selected.weight -= 1
 		if event.keycode == Key.KEY_E and event.pressed:
 			switch_mode(InteractMode.PUT_PLACE)
+		elif event.keycode == Key.KEY_R and event.pressed:
+			switch_mode(InteractMode.PUT_TRANSITION)
 		elif event.keycode == Key.KEY_W and event.pressed:
 			switch_mode(InteractMode.CONNECT_ARC)
 		elif event.keycode == Key.KEY_ESCAPE and event.pressed:

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://diagram/controller/camera_ctrl.gd" id="5_5dqu6"]
 [ext_resource type="Script" uid="uid://dwexcj7murny4" path="res://diagram/controller/arc_vis.gd" id="5_d0fdd"]
 [ext_resource type="Script" uid="uid://hrrjkwywk4xt" path="res://diagram/arc/arc_tween.gd" id="7_3bde4"]
+[ext_resource type="Script" uid="uid://ceco52gog7r6s" path="res://diagram/controller/transition_vis.gd" id="7_7o2di"]
 [ext_resource type="PackedScene" uid="uid://c0ohfw2aht5en" path="res://diagram/transition/transition.tscn" id="11_rbuua"]
 
 [sub_resource type="Gradient" id="Gradient_kqfiv"]
@@ -55,6 +56,11 @@ script = ExtResource("4_rko8e")
 visible = false
 z_index = 2
 script = ExtResource("5_d0fdd")
+
+[node name="TransitionVis" type="Node2D" parent="InteractCtrl" unique_id=35719206]
+visible = false
+z_index = 2
+script = ExtResource("7_7o2di")
 
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
 position = Vector2(-458, 70)
