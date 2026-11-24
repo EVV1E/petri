@@ -1,7 +1,9 @@
 extends Node
 class_name InteractCtrl
 
-enum InteractMode {SELECT, PUT_PLACE, PUT_TRANSITION, CONNECT_ARC, GRAB_VERTEX, GRAB_ARC}
+enum InteractMode {
+	SELECT, PUT_PLACE, PUT_TRANSITION, CONNECT_ARC, GRAB_VERTEX, GRAB_ARC, ROTATE_TRANSITION
+}
 
 @onready var diagram: Diagram = get_parent()
 @export var camera: CameraCtrl
@@ -17,6 +19,9 @@ var selected: Object = null
 
 var drag_start: Vector2 = Vector2.INF
 var dragged: Object = null
+
+var rotated_transition: Transition = null
+var initial_rotation: float = 0
 
 var grabbed_vertex: Vertex = null
 var grabbed_arc: Arc = null
@@ -50,6 +55,8 @@ func switch_mode(n: InteractMode):
 	elif old == InteractMode.CONNECT_ARC:
 		dragged = null
 		arc_vis.visible = false
+	elif old == InteractMode.ROTATE_TRANSITION:
+		rotated_transition = null
 	
 	if mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
@@ -121,6 +128,14 @@ func _input(event: InputEvent) -> void:
 				if obj is Arc:
 					obj.remove_tween()
 					force_hover_update()
+				elif obj is Transition:
+					rotated_transition = obj
+					var rotation_offset = (mpos - obj.position).angle()
+					initial_rotation = rotated_transition.rotation - rotation_offset
+					switch_mode(InteractMode.ROTATE_TRANSITION)
+		elif !event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+			if mode == InteractMode.ROTATE_TRANSITION:
+				switch_mode(InteractMode.SELECT)
 	elif event is InputEventMouseMotion:
 		var mpos = camera.mouse_world_position()
 		if mode == InteractMode.PUT_PLACE:
@@ -151,6 +166,9 @@ func _input(event: InputEvent) -> void:
 		elif mode == InteractMode.CONNECT_ARC:
 			if dragged != null:
 				arc_vis.end_pos = mpos
+		elif mode == InteractMode.ROTATE_TRANSITION:
+			rotated_transition.look_at(mpos)
+			rotated_transition.rotation = fmod(rotated_transition.rotation + initial_rotation, TAU)
 	elif event is InputEventKey:
 		if mode == InteractMode.SELECT:
 			if event.keycode == Key.KEY_BACKSPACE and event.pressed:
