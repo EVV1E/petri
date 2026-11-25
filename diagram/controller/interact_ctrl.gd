@@ -96,6 +96,9 @@ func _input(event: InputEvent) -> void:
 				arc_vis.visible = true
 				arc_vis.start_pos = mpos
 				arc_vis.end_pos = mpos
+				
+				if dragged != null:
+					arc_vis.start_pos = dragged.position
 			elif mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
 				var h = get_object_under(mpos)
