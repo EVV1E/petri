@@ -55,6 +55,7 @@ func switch_mode(n: InteractMode):
 	elif old == InteractMode.CONNECT_ARC:
 		dragged = null
 		arc_vis.visible = false
+		Input.set_default_cursor_shape()
 	elif old == InteractMode.ROTATE_TRANSITION:
 		grabbed_vertex = null
 		transition_sel.visible = false
@@ -71,6 +72,8 @@ func switch_mode(n: InteractMode):
 		transition_sel.visible = true
 		transition_sel.draw_outline = false
 		transition_sel.rotate_handle_hovered = true
+	elif mode == InteractMode.CONNECT_ARC:
+		Input.set_default_cursor_shape(Input.CursorShape.CURSOR_CROSS)
 	
 	force_hover_update()
 
@@ -87,12 +90,10 @@ func _input(event: InputEvent) -> void:
 				diagram.spawn_transition(camera.mouse_world_position())
 			elif mode == InteractMode.CONNECT_ARC:
 				var mpos = camera.mouse_world_position()
-				var v = diagram.get_vertex_under(mpos)
-				if v != null:
-					dragged = v
-					arc_vis.visible = true
-					arc_vis.start = dragged
-					arc_vis.end_pos = mpos
+				dragged = diagram.get_vertex_under(mpos)
+				arc_vis.visible = true
+				arc_vis.start_pos = mpos
+				arc_vis.end_pos = mpos
 			elif mode == InteractMode.SELECT:
 				var mpos = camera.mouse_world_position()
 				var h = get_object_under(mpos)
@@ -123,11 +124,9 @@ func _input(event: InputEvent) -> void:
 					arc_sel.visible = true
 					arc_sel.curve = selected.get_curve()
 			elif mode == InteractMode.CONNECT_ARC:
-				if dragged == null:
-					return
 				var mpos = camera.mouse_world_position()
 				var end = diagram.get_vertex_under(mpos)
-				if end != null:
+				if dragged != null and end != null:
 					diagram.connect_arc(dragged, end)
 				dragged = null
 				arc_vis.visible = false
@@ -177,8 +176,7 @@ func _input(event: InputEvent) -> void:
 		elif mode == InteractMode.GRAB_ARC:
 			grabbed_arc.set_tween(mpos)
 		elif mode == InteractMode.CONNECT_ARC:
-			if dragged != null:
-				arc_vis.end_pos = mpos
+			arc_vis.end_pos = mpos
 		elif mode == InteractMode.ROTATE_TRANSITION:
 			grabbed_vertex.look_at(mpos)
 			grabbed_vertex.rotation = fmod(grabbed_vertex.rotation + initial_rotation, TAU)
