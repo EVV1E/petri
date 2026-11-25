@@ -14,13 +14,13 @@ var mode: InteractMode
 @onready var arc_sel: Node2D = $ArcSel
 @onready var arc_vis: Node2D = $ArcVis
 @onready var transition_vis: Node2D = $TransitionVis
+@onready var transition_sel: Node2D = $TransitionSel
 
 var selected: Object = null
 
 var drag_start: Vector2 = Vector2.INF
 var dragged: Object = null
 
-var rotated_transition: Transition = null
 var initial_rotation: float = 0
 
 var grabbed_vertex: Vertex = null
@@ -56,7 +56,9 @@ func switch_mode(n: InteractMode):
 		dragged = null
 		arc_vis.visible = false
 	elif old == InteractMode.ROTATE_TRANSITION:
-		rotated_transition = null
+		grabbed_vertex = null
+		transition_sel.visible = false
+		transition_sel.draw_outline = true
 	
 	if mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
@@ -64,6 +66,11 @@ func switch_mode(n: InteractMode):
 	elif mode == InteractMode.PUT_TRANSITION:
 		transition_vis.position = camera.mouse_world_position()
 		transition_vis.visible = true
+	elif mode == InteractMode.ROTATE_TRANSITION:
+		transition_sel.position = grabbed_vertex.position
+		transition_sel.visible = true
+		transition_sel.draw_outline = false
+		transition_sel.rotate_handle_hovered = true
 	
 	force_hover_update()
 
@@ -95,6 +102,8 @@ func _input(event: InputEvent) -> void:
 		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.GRAB_VERTEX:
 				switch_mode(InteractMode.SELECT)
+			elif mode == InteractMode.ROTATE_TRANSITION:
+				switch_mode(InteractMode.SELECT)
 			elif mode == InteractMode.GRAB_ARC:
 				switch_mode(InteractMode.SELECT)
 			elif mode == InteractMode.SELECT:
@@ -107,8 +116,9 @@ func _input(event: InputEvent) -> void:
 					place_sel.visible = true
 					place_sel.position = selected.position
 				elif selected is Transition:
-					place_sel.visible = true
-					place_sel.position = selected.position
+					transition_sel.visible = true
+					transition_sel.position = selected.position
+					transition_sel.rotation = selected.rotation
 				elif selected is Arc:
 					arc_sel.visible = true
 					arc_sel.curve = selected.get_curve()
@@ -128,14 +138,6 @@ func _input(event: InputEvent) -> void:
 				if obj is Arc:
 					obj.remove_tween()
 					force_hover_update()
-				elif obj is Transition:
-					rotated_transition = obj
-					var rotation_offset = (mpos - obj.position).angle()
-					initial_rotation = rotated_transition.rotation - rotation_offset
-					switch_mode(InteractMode.ROTATE_TRANSITION)
-		elif !event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-			if mode == InteractMode.ROTATE_TRANSITION:
-				switch_mode(InteractMode.SELECT)
 	elif event is InputEventMouseMotion:
 		var mpos = camera.mouse_world_position()
 		if mode == InteractMode.PUT_PLACE:
@@ -146,6 +148,13 @@ func _input(event: InputEvent) -> void:
 			if dragged != null and (mpos - drag_start).length_squared() > 10 ** 2:
 				if dragged is Vertex:
 					grabbed_vertex = dragged
+					
+					if hovering_rotate_handle(mpos, grabbed_vertex):
+						var rotation_offset = (mpos - grabbed_vertex.position).angle()
+						initial_rotation = grabbed_vertex.rotation - rotation_offset
+						switch_mode(InteractMode.ROTATE_TRANSITION)
+						return
+					
 					switch_mode(InteractMode.GRAB_VERTEX)
 					return
 				elif dragged is Arc:
@@ -157,8 +166,12 @@ func _input(event: InputEvent) -> void:
 				arc.hovered = arc == h
 			for transition in diagram.transitions:
 				transition.hovered = transition == h
+				transition_sel.rotate_handle_hovered = false
 			for place in diagram.places:
 				place.hovered = place == h
+			if hovering_rotate_handle(mpos, selected):
+				selected.hovered = false
+				transition_sel.rotate_handle_hovered = true
 		elif mode == InteractMode.GRAB_VERTEX:
 			diagram.move_vertex(grabbed_vertex, mpos)
 		elif mode == InteractMode.GRAB_ARC:
@@ -167,8 +180,9 @@ func _input(event: InputEvent) -> void:
 			if dragged != null:
 				arc_vis.end_pos = mpos
 		elif mode == InteractMode.ROTATE_TRANSITION:
-			rotated_transition.look_at(mpos)
-			rotated_transition.rotation = fmod(rotated_transition.rotation + initial_rotation, TAU)
+			grabbed_vertex.look_at(mpos)
+			grabbed_vertex.rotation = fmod(grabbed_vertex.rotation + initial_rotation, TAU)
+			transition_sel.rotation = grabbed_vertex.rotation
 	elif event is InputEventKey:
 		if mode == InteractMode.SELECT:
 			if event.keycode == Key.KEY_BACKSPACE and event.pressed:
@@ -209,8 +223,17 @@ func get_object_under(pos: Vector2) -> Object:
 		return arc
 	return null
 
+func hovering_rotate_handle(pos: Vector2, o: Object) -> bool:
+	if not o is Transition:
+		return false
+	var hd = (pos - o.position).length()
+	if abs(hd - (Place.BOX_RADIUS - 20)) < 15:
+		return true
+	return false
+
 func reset_selection_vis():
 	place_sel.visible = false
+	transition_sel.visible = false
 	arc_sel.visible = false
 
 func reset_hovered():
