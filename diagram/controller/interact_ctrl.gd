@@ -191,6 +191,7 @@ func _input(event: InputEvent) -> void:
 				elif selected is Arc:
 					diagram.delete_arc(selected)
 				selected = null
+				dragged = null
 				reset_selection_vis()
 			elif event.keycode == Key.KEY_UP and event.pressed:
 				if selected is Place:
