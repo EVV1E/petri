@@ -18,7 +18,7 @@ var mode: InteractMode
 
 var selected: Object = null
 
-var drag_start: Vector2 = Vector2.INF
+var drag_start: Vector2 = Vector2.INF # mouse location when starting drag (vp coords, not world)
 var dragged: Object = null
 
 var initial_rotation: float = 0
@@ -99,7 +99,7 @@ func _input(event: InputEvent) -> void:
 				var h = get_object_under(mpos)
 				if h != null:
 					dragged = h
-					drag_start = mpos
+					drag_start = mouse_pos_vp()
 		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.GRAB_VERTEX:
 				switch_mode(InteractMode.SELECT)
@@ -144,7 +144,7 @@ func _input(event: InputEvent) -> void:
 		elif mode == InteractMode.PUT_TRANSITION:
 			transition_vis.position = mpos
 		elif mode == InteractMode.SELECT:
-			if dragged != null and (mpos - drag_start).length_squared() > 10 ** 2:
+			if dragged != null and (mouse_pos_vp() - drag_start).length_squared() > 10 ** 2:
 				if dragged is Vertex:
 					grabbed_vertex = dragged
 					
@@ -229,6 +229,9 @@ func hovering_rotate_handle(pos: Vector2, o: Object) -> bool:
 	if abs(hd - (Place.BOX_RADIUS - 20)) < 15:
 		return true
 	return false
+
+func mouse_pos_vp() -> Vector2:
+	return get_viewport().get_mouse_position()
 
 func reset_selection_vis():
 	place_sel.visible = false
