@@ -4,7 +4,13 @@ class_name Place
 
 const RADIUS: float = 64
 const BOX_RADIUS: float = RADIUS * 1.25
-@export_range(0, 99, 1, "or_greater") var tokens: int = 0:
+@export_range(0, 99, 1, "or_greater") var initial_tokens: int = 0:
+	set(val):
+		if val < 0:
+			return
+		initial_tokens = val
+		tokens = initial_tokens
+var tokens: int = 0:
 	set(val):
 		if val < 0:
 			return

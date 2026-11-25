@@ -194,12 +194,12 @@ func _input(event: InputEvent) -> void:
 				reset_selection_vis()
 			elif event.keycode == Key.KEY_UP and event.pressed:
 				if selected is Place:
-					selected.tokens += 1
+					selected.initial_tokens += 1
 				elif selected is Arc:
 					selected.weight += 1
 			elif event.keycode == Key.KEY_DOWN and event.pressed:
 				if selected is Place:
-					selected.tokens -= 1
+					selected.initial_tokens -= 1
 				elif selected is Arc:
 					selected.weight -= 1
 		if event.keycode == Key.KEY_E and event.pressed:

@@ -79,7 +79,7 @@ label = "P2"
 
 [node name="Place3" parent="." unique_id=64258873 instance=ExtResource("1_8ts4w")]
 position = Vector2(284, 189)
-tokens = 3
+initial_tokens = 3
 label = "P3"
 
 [node name="Transition" parent="." unique_id=1742870910 instance=ExtResource("11_rbuua")]
