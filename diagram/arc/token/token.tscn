@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dmcktf6suuco8"]
+
+[ext_resource type="Script" uid="uid://cih0p6iteajf5" path="res://diagram/arc/token/token.gd" id="1_1dfn8"]
+
+[node name="Token" type="PathFollow2D" unique_id=1748265846]
+rotation = -1.5706025
+rotates = false
+loop = false
+script = ExtResource("1_1dfn8")

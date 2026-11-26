@@ -3,6 +3,7 @@ extends Node2D
 class_name Arc
 
 @onready var path: Path2D = $Path
+@onready var token_scene = preload("res://diagram/arc/token/token.tscn")
 
 @export var start: Vertex:
 	set(val):
@@ -27,12 +28,22 @@ var hovered: bool = false:
 	set(val):
 		hovered = val
 		queue_redraw()
+var show_placeholder: bool = false:
+	set(val):
+		show_placeholder = val
+		queue_redraw()
+var token_speed: float = 400
 
 func _ready() -> void:
 	rebuild_curve()
 
 func _process(delta: float) -> void:
-	pass
+	var tokens = get_tokens()
+	for token in tokens:
+		if token.move(delta, token_speed):
+			path.remove_child(token)
+			token._finish()
+			token.queue_free()
 
 func get_curve():
 	return path.curve
@@ -68,20 +79,38 @@ func rebuild_curve():
 		pos2 = tween.position
 	
 	var diff = pos1 - pos3
-	var ease = diff / 4
+	var e = diff / 4
 	
 	#var diff1 = pos1 - pos2 # ease based on directions
 	#var diff2 = pos2 - pos3
-	#var ease = (diff1.normalized() + diff2.normalized()) / 2
-	#ease *= (diff1.abs() + diff2.abs()) / 2
+	#var e = (diff1.normalized() + diff2.normalized()) / 2
+	#e *= (diff1.abs() + diff2.abs()) / 2
 	
 	var curve = Curve2D.new()
 	curve.add_point(pos1)
-	curve.add_point(pos2, ease, -ease)
+	curve.add_point(pos2, e, -e)
 	curve.add_point(pos3)
 	path.curve = curve
 	
 	queue_redraw()
+
+func get_tokens() -> Array[Token]:
+	return path.get_children().filter(func(c): return c is Token)
+
+func add_token(delay: float = 0.0):
+	var token: Token = token_scene.instantiate()
+	token.delay = delay
+	path.add_child(token)
+
+func add_token_packet(count: int):
+	for i in range(count):
+		add_token(Token.RADIUS * 3 * i)
+
+func remove_tokens():
+	var tokens = get_tokens()
+	for token in tokens:
+		path.remove_child(token)
+		token.queue_free()
 
 func _draw() -> void:
 	var color = Color.GREEN
@@ -92,6 +121,8 @@ func _draw() -> void:
 	_draw_arrow(color)
 	if weight > 1:
 		_draw_weight(color)
+	if show_placeholder:
+		_draw_placeholder()
 
 func _draw_arrow(color: Color):
 	const size = 20
@@ -114,6 +145,12 @@ func _draw_weight(color: Color):
 	var pos = param.origin - Vector2(s.x / 2, -font.get_height(size) / 4)
 	pos += param.y * offset
 	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER, -1, size, color)
+
+func _draw_placeholder():
+	var curve = get_curve()
+	var sample_pos = curve.get_baked_length() - Token.RADIUS * 3.5
+	var pos = curve.sample_baked(sample_pos)
+	draw_circle(pos, Token.RADIUS, Color.RED, false, 2, false)
 
 func intersect(pos: Vector2) -> bool:
 	return (path.curve.get_closest_point(pos) - pos).length_squared() < 40 ** 2

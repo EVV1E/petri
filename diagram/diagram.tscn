@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://hrrjkwywk4xt" path="res://diagram/arc/arc_tween.gd" id="7_3bde4"]
 [ext_resource type="Script" uid="uid://ceco52gog7r6s" path="res://diagram/controller/transition_vis.gd" id="7_7o2di"]
 [ext_resource type="Script" uid="uid://cjej6ryt2rgrx" path="res://diagram/controller/transition_sel.gd" id="8_bk548"]
+[ext_resource type="Script" uid="uid://b3iqeidk2nfpi" path="res://diagram/controller/simulation_ctrl.gd" id="9_5w41g"]
 [ext_resource type="PackedScene" uid="uid://c0ohfw2aht5en" path="res://diagram/transition/transition.tscn" id="11_rbuua"]
 
 [sub_resource type="Gradient" id="Gradient_kqfiv"]
@@ -34,9 +35,10 @@ z_index = -1000
 scale = Vector2(40000, 25000)
 texture = SubResource("GradientTexture2D_h4hl8")
 
-[node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("camera")]
+[node name="InteractCtrl" type="Node" parent="." unique_id=1423675245 node_paths=PackedStringArray("camera", "simulation")]
 script = ExtResource("1_3bde4")
 camera = NodePath("../Camera")
+simulation = NodePath("../SimulationCtrl")
 
 [node name="PlaceVis" type="Node2D" parent="InteractCtrl" unique_id=747255033]
 visible = false
@@ -67,6 +69,9 @@ script = ExtResource("7_7o2di")
 visible = false
 z_index = 1
 script = ExtResource("8_bk548")
+
+[node name="SimulationCtrl" type="Node" parent="." unique_id=235200243]
+script = ExtResource("9_5w41g")
 
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
 position = Vector2(-458, 70)

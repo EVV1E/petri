@@ -2,11 +2,19 @@ extends Node
 class_name InteractCtrl
 
 enum InteractMode {
-	SELECT, PUT_PLACE, PUT_TRANSITION, CONNECT_ARC, GRAB_VERTEX, GRAB_ARC, ROTATE_TRANSITION
+	SELECT,
+	RUN,
+	PUT_PLACE,
+	PUT_TRANSITION,
+	CONNECT_ARC,
+	GRAB_VERTEX,
+	GRAB_ARC,
+	ROTATE_TRANSITION,
 }
 
 @onready var diagram: Diagram = get_parent()
 @export var camera: CameraCtrl
+@export var simulation: SimulationCtrl
 
 var mode: InteractMode
 @onready var place_vis: Node2D = $PlaceVis
@@ -62,8 +70,12 @@ func switch_mode(n: InteractMode):
 		grabbed_vertex = null
 		transition_sel.visible = false
 		transition_sel.draw_outline = true
+	elif old == InteractMode.RUN:
+		simulation.reset()
 	
-	if mode == InteractMode.PUT_PLACE:
+	if mode == InteractMode.RUN:
+		simulation.start()
+	elif mode == InteractMode.PUT_PLACE:
 		place_vis.position = camera.mouse_world_position()
 		place_vis.visible = true
 	elif mode == InteractMode.PUT_TRANSITION:
@@ -106,6 +118,11 @@ func _input(event: InputEvent) -> void:
 					dragged = h
 					drag_start = mouse_pos_vp()
 					drag_start_world = mpos
+			elif mode == InteractMode.RUN:
+				var mpos = camera.mouse_world_position()
+				var h = get_object_under(mpos)
+				if h is Arc:
+					h.add_token_packet(3)
 		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.GRAB_VERTEX:
 				switch_mode(InteractMode.SELECT)
@@ -208,14 +225,16 @@ func _input(event: InputEvent) -> void:
 					selected.initial_tokens -= 1
 				elif selected is Arc:
 					selected.weight -= 1
-		if event.keycode == Key.KEY_E and event.pressed:
+		if event.keycode == Key.KEY_A and event.pressed:
 			switch_mode(InteractMode.PUT_PLACE)
-		elif event.keycode == Key.KEY_R and event.pressed:
+		elif event.keycode == Key.KEY_D and event.pressed:
 			switch_mode(InteractMode.PUT_TRANSITION)
 		elif event.keycode == Key.KEY_W and event.pressed:
 			switch_mode(InteractMode.CONNECT_ARC)
 		elif event.keycode == Key.KEY_ESCAPE and event.pressed:
 			switch_mode(InteractMode.SELECT)
+		elif event.keycode == Key.KEY_R and event.pressed:
+			switch_mode(InteractMode.RUN)
 
 func force_hover_update(): # HACK: update hover with synthetic motion event
 	_input(InputEventMouseMotion.new())
