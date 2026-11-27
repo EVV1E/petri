@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://c0ohfw2aht5en"]
 
 [ext_resource type="Script" uid="uid://bwaf6561imehf" path="res://diagram/transition/transition.gd" id="1_l5eje"]
+[ext_resource type="Script" uid="uid://bqdhtlsq6icge" path="res://diagram/label.gd" id="2_a3o8u"]
 
 [node name="Transition" type="Node2D" unique_id=1742870910]
 script = ExtResource("1_l5eje")
 label = "T"
+
+[node name="VertexLabel" type="Node2D" parent="." unique_id=1341967800]
+script = ExtResource("2_a3o8u")
+metadata/_custom_type_script = "uid://bqdhtlsq6icge"

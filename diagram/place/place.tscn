@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://cghbs12vc23t6"]
 
 [ext_resource type="Script" uid="uid://bgbv6opkvo0ft" path="res://diagram/place/place.gd" id="1_q52lr"]
+[ext_resource type="Script" uid="uid://bqdhtlsq6icge" path="res://diagram/label.gd" id="2_ls0k6"]
 
 [node name="Place" type="Node2D" unique_id=383018047]
 script = ExtResource("1_q52lr")
 label = "P"
+
+[node name="VertexLabel" type="Node2D" parent="." unique_id=8529087]
+script = ExtResource("2_ls0k6")
+metadata/_custom_type_script = "uid://bqdhtlsq6icge"

@@ -29,8 +29,6 @@ func _draw() -> void:
 	
 	if not live:
 		_draw_hatching()
-	
-	_draw_label()
 
 func _draw_hatching():
 	const s = WIDTH # dist between lines
