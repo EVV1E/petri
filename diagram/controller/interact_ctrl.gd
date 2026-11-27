@@ -121,8 +121,8 @@ func _input(event: InputEvent) -> void:
 			elif mode == InteractMode.RUN:
 				var mpos = camera.mouse_world_position()
 				var h = get_object_under(mpos)
-				if h is Arc:
-					h.add_token_packet(3)
+				if h is Transition:
+					simulation.fire(h)
 		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if mode == InteractMode.GRAB_VERTEX:
 				switch_mode(InteractMode.SELECT)

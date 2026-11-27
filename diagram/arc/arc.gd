@@ -42,7 +42,6 @@ func _process(delta: float) -> void:
 	for token in tokens:
 		if token.move(delta, token_speed):
 			path.remove_child(token)
-			token._finish()
 			token.queue_free()
 
 func get_curve():
@@ -97,14 +96,11 @@ func rebuild_curve():
 func get_tokens() -> Array[Token]:
 	return path.get_children().filter(func(c): return c is Token)
 
-func add_token(delay: float = 0.0):
+func add_token(delay: float = 0.0) -> Token:
 	var token: Token = token_scene.instantiate()
 	token.delay = delay
 	path.add_child(token)
-
-func add_token_packet(count: int):
-	for i in range(count):
-		add_token(Token.RADIUS * 3 * i)
+	return token
 
 func remove_tokens():
 	var tokens = get_tokens()

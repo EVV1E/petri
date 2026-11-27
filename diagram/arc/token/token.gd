@@ -5,7 +5,10 @@ class_name Token
 const RADIUS = 15
 
 var delay: float = 0
+var has_started: bool = false
+var has_arrived: bool = false
 
+signal started
 signal arrived
 
 func _ready() -> void:
@@ -20,7 +23,11 @@ func move(delta: float, speed: float) -> bool:
 		delay -= diff
 	else:
 		progress += diff
-	return is_equal_approx(progress_ratio, 1.0)
-
-func _finish():
-	arrived.emit()
+		if not has_started:
+			started.emit()
+			has_started = true
+	var done = is_equal_approx(progress_ratio, 1.0)
+	if done and not has_arrived:
+		arrived.emit()
+		has_arrived = true
+	return done

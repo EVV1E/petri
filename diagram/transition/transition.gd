@@ -10,6 +10,10 @@ var live: bool = true:
 		live = val
 		queue_redraw()
 
+# used during firing sequence as a countdown for amount of tokens gathered
+# from or output into a place
+var required_tokens: int = 0
+
 func _ready() -> void:
 	super._ready()
 
