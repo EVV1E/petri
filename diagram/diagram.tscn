@@ -58,26 +58,24 @@ script = ExtResource("9_5w41g")
 [node name="Place" parent="." unique_id=383018047 instance=ExtResource("1_8ts4w")]
 position = Vector2(-458, 70)
 scale = Vector2(0.99999994, 1)
-label = "P1"
 
 [node name="Place2" parent="." unique_id=844755061 instance=ExtResource("1_8ts4w")]
 position = Vector2(-314, -91)
-label = "P2"
+id = 2
 
 [node name="Place3" parent="." unique_id=64258873 instance=ExtResource("1_8ts4w")]
 position = Vector2(284, 189)
 initial_tokens = 3
-label = "P3"
+id = 3
 
 [node name="Transition" parent="." unique_id=1742870910 instance=ExtResource("11_rbuua")]
 position = Vector2(-85, 196.00002)
 rotation = 0.27213892
-label = "T1"
 
 [node name="Transition2" parent="." unique_id=507719140 instance=ExtResource("11_rbuua")]
 position = Vector2(-99, -189)
 rotation = -0.35320505
-label = "T2"
+id = 2
 
 [node name="Arc" parent="." unique_id=1646489376 node_paths=PackedStringArray("start", "end") instance=ExtResource("4_jwkgq")]
 start = NodePath("../Place")

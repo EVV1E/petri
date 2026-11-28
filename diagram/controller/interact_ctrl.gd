@@ -213,6 +213,12 @@ func _input(event: InputEvent) -> void:
 					selected.initial_tokens -= 1
 				elif selected is Arc:
 					selected.weight -= 1
+			elif event.keycode == Key.KEY_PAGEUP and event.pressed:
+				if selected is Place or selected is Transition:
+					diagram.set_id(selected, selected.id + 1)
+			elif event.keycode == Key.KEY_PAGEDOWN and event.pressed:
+				if selected is Place or selected is Transition:
+					diagram.set_id(selected, selected.id - 1)
 		if event.keycode == Key.KEY_A and event.pressed:
 			switch_mode(InteractMode.PUT_PLACE)
 		elif event.keycode == Key.KEY_D and event.pressed:

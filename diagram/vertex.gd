@@ -8,10 +8,16 @@ var hovered: bool = false:
 	set(val):
 		hovered = val
 		queue_redraw()
-@export var label: String = "V"
+@export var id: int = 1:
+	set(val):
+		if val < 1:
+			return
+		id = val
+		id_changed.emit()
 
 signal moved
 signal rotated
+signal id_changed
 
 func _ready() -> void:
 	set_notify_local_transform(true)

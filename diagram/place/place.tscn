@@ -6,10 +6,10 @@
 
 [node name="Place" type="Node2D" unique_id=383018047]
 script = ExtResource("1_q52lr")
-label = "P"
 
 [node name="VertexLabel" type="Node2D" parent="." unique_id=8529087]
 script = ExtResource("2_ls0k6")
+offset = Vector2(0, -100)
 metadata/_custom_type_script = "uid://bqdhtlsq6icge"
 
 [node name="PlaceSelection" type="Node2D" parent="." unique_id=110905749]

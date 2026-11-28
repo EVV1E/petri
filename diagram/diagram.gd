@@ -68,12 +68,48 @@ func delete_vertex(vertex: Vertex):
 
 func spawn_place(pos: Vector2):
 	var place: Place = place_scene.instantiate()
+	place.id = _new_place_id()
 	place.position = pos
 	add_sibling(place)
-	places.push_front(place)
+	places.append(place)
 
 func spawn_transition(pos: Vector2):
 	var transition: Transition = transition_scene.instantiate()
+	transition.id = _new_transition_id()
 	transition.position = pos
 	add_sibling(transition)
-	transitions.push_front(transition)
+	transitions.append(transition)
+
+func _new_place_id() -> int:
+	var id = 1
+	for place in places:
+		if place.id >= id:
+			id = place.id + 1
+	return id
+
+func _new_transition_id() -> int:
+	var id = 1
+	for transition in transitions:
+		if transition.id >= id:
+			id = transition.id + 1
+	return id
+
+func set_id(vertex: Vertex, id: int):
+	if vertex is Place:
+		_set_place_id(vertex, id)
+	elif vertex is Transition:
+		_set_transition_id(vertex, id)
+
+func _set_place_id(place: Place, id: int):
+	for other in places:
+		if other.id == id:
+			other.id = place.id
+			break
+	place.id = id
+
+func _set_transition_id(transition: Transition, id: int):
+	for other in transitions:
+		if other.id == id:
+			other.id = transition.id
+			break
+	transition.id = id

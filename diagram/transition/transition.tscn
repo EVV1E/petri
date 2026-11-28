@@ -7,7 +7,6 @@
 
 [node name="Transition" type="Node2D" unique_id=1742870910]
 script = ExtResource("1_l5eje")
-label = "T"
 
 [node name="VertexLabel" type="Node2D" parent="." unique_id=1341967800]
 script = ExtResource("2_a3o8u")
