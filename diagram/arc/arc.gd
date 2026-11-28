@@ -144,9 +144,16 @@ func _draw_weight(color: Color):
 
 func _draw_placeholder():
 	var curve = get_curve()
-	var sample_pos = curve.get_baked_length() - Token.RADIUS * 3.5
+	var sample_pos = curve.get_baked_length() - Token.RADIUS * 5
 	var pos = curve.sample_baked(sample_pos)
-	draw_circle(pos, Token.RADIUS, Color.RED, false, 2, false)
+	
+	var r = Token.RADIUS + 6
+	var segs = 15
+	var a = TAU / segs
+	var p = 0.5
+	
+	for i in range(segs):
+		draw_arc(pos, r, i * a, (i + p) * a, 10, Color.GRAY, 4)
 
 func intersect(pos: Vector2) -> bool:
 	return (path.curve.get_closest_point(pos) - pos).length_squared() < 40 ** 2
