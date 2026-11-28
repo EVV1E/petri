@@ -18,13 +18,18 @@ enum InteractMode {
 
 var mode: InteractMode
 @onready var place_vis: Node2D = $PlaceVis
-@onready var place_sel: Node2D = $PlaceSel
-@onready var arc_sel: Node2D = $ArcSel
 @onready var arc_vis: Node2D = $ArcVis
 @onready var transition_vis: Node2D = $TransitionVis
-@onready var transition_sel: Node2D = $TransitionSel
 
-var selected: Object = null
+var selected: Object = null:
+	set(val):
+		selected = val
+		for arc in diagram.arcs:
+			arc.selected = arc == selected
+		for place in diagram.places:
+			place.selected = place == selected
+		for transition in diagram.transitions:
+			transition.selected = transition == selected
 
 var drag_start_world: Vector2 = Vector2.INF
 var drag_start: Vector2 = Vector2.INF # mouse location when starting drag (vp coords, not world)
@@ -56,7 +61,6 @@ func switch_mode(n: InteractMode):
 		drag_start_world = Vector2.INF
 		drag_start = Vector2.INF
 		selected = null
-		reset_selection_vis()
 		reset_hovered()
 	elif old == InteractMode.GRAB_VERTEX:
 		grabbed_vertex = null
@@ -67,9 +71,8 @@ func switch_mode(n: InteractMode):
 		arc_vis.visible = false
 		Input.set_default_cursor_shape()
 	elif old == InteractMode.ROTATE_TRANSITION:
+		(grabbed_vertex as Transition).show_handle = false
 		grabbed_vertex = null
-		transition_sel.visible = false
-		transition_sel.draw_outline = true
 	elif old == InteractMode.RUN:
 		simulation.reset()
 	
@@ -82,10 +85,9 @@ func switch_mode(n: InteractMode):
 		transition_vis.position = camera.mouse_world_position()
 		transition_vis.visible = true
 	elif mode == InteractMode.ROTATE_TRANSITION:
-		transition_sel.position = grabbed_vertex.position
-		transition_sel.visible = true
-		transition_sel.draw_outline = false
-		transition_sel.rotate_handle_hovered = true
+		var transition = (grabbed_vertex as Transition)
+		transition.show_handle = true
+		transition.handle_hovered = true
 	elif mode == InteractMode.CONNECT_ARC:
 		Input.set_default_cursor_shape(Input.CursorShape.CURSOR_CROSS)
 	
@@ -135,18 +137,6 @@ func _input(event: InputEvent) -> void:
 				dragged = null
 				drag_start = Vector2.INF
 				drag_start_world = Vector2.INF
-				
-				reset_selection_vis()
-				if selected is Place:
-					place_sel.visible = true
-					place_sel.position = selected.position
-				elif selected is Transition:
-					transition_sel.visible = true
-					transition_sel.position = selected.position
-					transition_sel.rotation = selected.rotation
-				elif selected is Arc:
-					arc_sel.visible = true
-					arc_sel.curve = selected.get_curve()
 			elif mode == InteractMode.CONNECT_ARC:
 				var mpos = camera.mouse_world_position()
 				var end = diagram.get_vertex_under(mpos)
@@ -189,12 +179,12 @@ func _input(event: InputEvent) -> void:
 				arc.hovered = arc == h
 			for transition in diagram.transitions:
 				transition.hovered = transition == h
-				transition_sel.rotate_handle_hovered = false
+				transition.handle_hovered = false
 			for place in diagram.places:
 				place.hovered = place == h
 			if hovering_rotate_handle(mpos, selected):
 				selected.hovered = false
-				transition_sel.rotate_handle_hovered = true
+				(selected as Transition).handle_hovered = true
 		elif mode == InteractMode.GRAB_VERTEX:
 			diagram.move_vertex(grabbed_vertex, mpos)
 		elif mode == InteractMode.GRAB_ARC:
@@ -204,7 +194,6 @@ func _input(event: InputEvent) -> void:
 		elif mode == InteractMode.ROTATE_TRANSITION:
 			grabbed_vertex.look_at(mpos)
 			grabbed_vertex.rotation = fmod(grabbed_vertex.rotation + initial_rotation, TAU)
-			transition_sel.rotation = grabbed_vertex.rotation
 	elif event is InputEventKey:
 		if mode == InteractMode.SELECT:
 			if event.keycode == Key.KEY_BACKSPACE and event.pressed:
@@ -214,7 +203,6 @@ func _input(event: InputEvent) -> void:
 					diagram.delete_arc(selected)
 				selected = null
 				dragged = null
-				reset_selection_vis()
 			elif event.keycode == Key.KEY_UP and event.pressed:
 				if selected is Place:
 					selected.initial_tokens += 1
@@ -258,11 +246,6 @@ func hovering_rotate_handle(pos: Vector2, o: Object) -> bool:
 
 func mouse_pos_vp() -> Vector2:
 	return get_viewport().get_mouse_position()
-
-func reset_selection_vis():
-	place_sel.visible = false
-	transition_sel.visible = false
-	arc_sel.visible = false
 
 func reset_hovered():
 	for arc in diagram.arcs:

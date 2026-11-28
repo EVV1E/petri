@@ -5,10 +5,29 @@ class_name Transition
 const SIZE: float = 2 * Place.RADIUS
 const WIDTH: float = SIZE / 4
 
+@onready var selection: TransitionSelection = $TransitionSelection
+@onready var handle: TransitionHandle = $TransitionHandle
+
 var live: bool = true:
 	set(val):
 		live = val
 		queue_redraw()
+
+var selected: bool = false:
+	set(val):
+		selected = val
+		selection.visible = selected
+		show_handle = selected
+
+var show_handle: bool = false:
+	set(val):
+		show_handle = val
+		handle.visible = show_handle
+
+var handle_hovered: bool = false:
+	set(val):
+		handle_hovered = val
+		handle.hovered = handle_hovered
 
 # used during firing sequence as a countdown for amount of tokens gathered
 # from or output into a place

@@ -1,5 +1,6 @@
 @tool
 extends Node2D
+class_name PlaceSelection
 
 func _ready() -> void:
 	queue_redraw()

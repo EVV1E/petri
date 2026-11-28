@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cjg3n6bnqfbv1"]
 
 [ext_resource type="Script" uid="uid://b371hydbtnmaf" path="res://diagram/arc/arc.gd" id="1_d7cvv"]
+[ext_resource type="Script" uid="uid://crd7et47c61ix" path="res://diagram/arc/arc_sel.gd" id="2_4ya4e"]
 
-[sub_resource type="Curve2D" id="Curve2D_ydkjy"]
+[sub_resource type="Curve2D" id="Curve2D_4ya4e"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, -25, 0, 25, 0, 50, 0, 0, 0, 0, 0, 100, 0)
 }
@@ -13,4 +14,10 @@ z_index = -1
 script = ExtResource("1_d7cvv")
 
 [node name="Path" type="Path2D" parent="." unique_id=942772525]
-curve = SubResource("Curve2D_ydkjy")
+curve = SubResource("Curve2D_4ya4e")
+
+[node name="ArcSelection" type="Node2D" parent="." unique_id=1180973796]
+visible = false
+z_index = 2
+script = ExtResource("2_4ya4e")
+metadata/_custom_type_script = "uid://crd7et47c61ix"

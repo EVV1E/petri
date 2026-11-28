@@ -4,6 +4,9 @@ class_name Place
 
 const RADIUS: float = 64
 const BOX_RADIUS: float = RADIUS * 1.25
+
+@onready var selection: PlaceSelection = $PlaceSelection
+
 @export_range(0, 99, 1, "or_greater") var initial_tokens: int = 0:
 	set(val):
 		if val < 0:
@@ -17,6 +20,10 @@ var tokens: int = 0:
 		tokens = val
 		queue_redraw()
 var size_mod: float = 1
+var selected: bool = false:
+	set(val):
+		selected = val
+		selection.visible = selected
 
 func _ready() -> void:
 	super._ready()

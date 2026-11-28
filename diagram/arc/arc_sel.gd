@@ -1,12 +1,16 @@
 @tool
 extends Node2D
+class_name ArcSelection
 
-@export var curve: Curve2D:
-	set(val):
-		curve = val
-		queue_redraw()
+@onready var arc: Arc = get_parent()
+var curve: Curve2D = null
 
 func _ready() -> void:
+	arc.curve_updated.connect(_update_curve)
+	queue_redraw()
+
+func _update_curve(c: Curve2D):
+	curve = c
 	queue_redraw()
 
 func _draw() -> void:

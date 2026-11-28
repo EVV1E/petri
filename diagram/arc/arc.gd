@@ -4,6 +4,7 @@ class_name Arc
 
 @onready var path: Path2D = $Path
 @onready var token_scene = preload("res://diagram/arc/token/token.tscn")
+@onready var selection_vis: ArcSelection = $ArcSelection
 
 @export var start: Vertex:
 	set(val):
@@ -28,11 +29,17 @@ var hovered: bool = false:
 	set(val):
 		hovered = val
 		queue_redraw()
+var selected: bool = false:
+	set(val):
+		selected = val
+		selection_vis.visible = selected
 var show_placeholder: bool = false:
 	set(val):
 		show_placeholder = val
 		queue_redraw()
 var token_speed: float = 400
+
+signal curve_updated
 
 func _ready() -> void:
 	rebuild_curve()
@@ -90,6 +97,8 @@ func rebuild_curve():
 	curve.add_point(pos2, e, -e)
 	curve.add_point(pos3)
 	path.curve = curve
+	
+	curve_updated.emit(curve)
 	
 	queue_redraw()
 

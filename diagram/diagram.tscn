@@ -4,14 +4,11 @@
 [ext_resource type="Script" uid="uid://byh0dhiyel07y" path="res://diagram/diagram.gd" id="1_5dqu6"]
 [ext_resource type="PackedScene" uid="uid://cghbs12vc23t6" path="res://diagram/place/place.tscn" id="1_8ts4w"]
 [ext_resource type="Script" uid="uid://cxn2awd3wlxu" path="res://diagram/controller/place_vis.gd" id="2_rko8e"]
-[ext_resource type="Script" uid="uid://7rqdn6dduo7t" path="res://diagram/controller/place_sel.gd" id="3_d0fdd"]
 [ext_resource type="PackedScene" uid="uid://cjg3n6bnqfbv1" path="res://diagram/arc/arc.tscn" id="4_jwkgq"]
-[ext_resource type="Script" uid="uid://crd7et47c61ix" path="res://diagram/controller/arc_sel.gd" id="4_rko8e"]
 [ext_resource type="Script" uid="uid://ditth1ebi2ot8" path="res://diagram/controller/camera_ctrl.gd" id="5_5dqu6"]
 [ext_resource type="Script" uid="uid://dwexcj7murny4" path="res://diagram/controller/arc_vis.gd" id="5_d0fdd"]
 [ext_resource type="Script" uid="uid://hrrjkwywk4xt" path="res://diagram/arc/arc_tween.gd" id="7_3bde4"]
 [ext_resource type="Script" uid="uid://ceco52gog7r6s" path="res://diagram/controller/transition_vis.gd" id="7_7o2di"]
-[ext_resource type="Script" uid="uid://cjej6ryt2rgrx" path="res://diagram/controller/transition_sel.gd" id="8_bk548"]
 [ext_resource type="Script" uid="uid://b3iqeidk2nfpi" path="res://diagram/controller/simulation_ctrl.gd" id="9_5w41g"]
 [ext_resource type="PackedScene" uid="uid://c0ohfw2aht5en" path="res://diagram/transition/transition.tscn" id="11_rbuua"]
 
@@ -45,16 +42,6 @@ visible = false
 z_index = 2
 script = ExtResource("2_rko8e")
 
-[node name="PlaceSel" type="Node2D" parent="InteractCtrl" unique_id=228933088]
-visible = false
-z_index = 1
-script = ExtResource("3_d0fdd")
-
-[node name="ArcSel" type="Node2D" parent="InteractCtrl" unique_id=819161207]
-visible = false
-z_index = 1
-script = ExtResource("4_rko8e")
-
 [node name="ArcVis" type="Node2D" parent="InteractCtrl" unique_id=862519336]
 visible = false
 z_index = 2
@@ -64,11 +51,6 @@ script = ExtResource("5_d0fdd")
 visible = false
 z_index = 2
 script = ExtResource("7_7o2di")
-
-[node name="TransitionSel" type="Node2D" parent="InteractCtrl" unique_id=772989209]
-visible = false
-z_index = 1
-script = ExtResource("8_bk548")
 
 [node name="SimulationCtrl" type="Node" parent="." unique_id=235200243]
 script = ExtResource("9_5w41g")

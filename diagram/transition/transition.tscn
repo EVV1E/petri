@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bwaf6561imehf" path="res://diagram/transition/transition.gd" id="1_l5eje"]
 [ext_resource type="Script" uid="uid://bqdhtlsq6icge" path="res://diagram/label.gd" id="2_a3o8u"]
+[ext_resource type="Script" uid="uid://cjej6ryt2rgrx" path="res://diagram/transition/transition_sel.gd" id="3_7hen8"]
+[ext_resource type="Script" uid="uid://d1pnbb5tp1vgw" path="res://diagram/transition/transition_handle.gd" id="4_8hdjk"]
 
 [node name="Transition" type="Node2D" unique_id=1742870910]
 script = ExtResource("1_l5eje")
@@ -10,3 +12,15 @@ label = "T"
 [node name="VertexLabel" type="Node2D" parent="." unique_id=1341967800]
 script = ExtResource("2_a3o8u")
 metadata/_custom_type_script = "uid://bqdhtlsq6icge"
+
+[node name="TransitionSelection" type="Node2D" parent="." unique_id=2031030443]
+visible = false
+z_index = 2
+script = ExtResource("3_7hen8")
+metadata/_custom_type_script = "uid://cjej6ryt2rgrx"
+
+[node name="TransitionHandle" type="Node2D" parent="." unique_id=1228511328]
+visible = false
+z_index = 2
+script = ExtResource("4_8hdjk")
+metadata/_custom_type_script = "uid://d1pnbb5tp1vgw"
