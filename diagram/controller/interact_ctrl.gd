@@ -55,6 +55,9 @@ func _ready() -> void:
 	
 	simulation.started_firing.connect(update_cursor)
 	simulation.finished_firing.connect(update_cursor)
+	
+	var vp = get_viewport() as DiagramViewport
+	vp.mouse_exited.connect(reset_hovered) # HACK: Make sure nothing appears hovered when mouse exits diagram
 
 func _process(delta: float) -> void:
 	pass
