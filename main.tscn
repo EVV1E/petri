@@ -4,4 +4,17 @@
 
 [node name="Main Scene" type="Node" unique_id=1161146588]
 
-[node name="Diagram" parent="." unique_id=1444703970 instance=ExtResource("1_ig7tw")]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=486900206]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2076397288]
+disable_3d = true
+msaa_2d = 1
+size = Vector2i(1152, 648)
+
+[node name="Diagram" parent="SubViewportContainer/SubViewport" unique_id=1444703970 instance=ExtResource("1_ig7tw")]
