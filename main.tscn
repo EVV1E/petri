@@ -2,6 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://calnvpt23b5lt" path="res://diagram/diagram.tscn" id="1_ig7tw"]
 
-[node name="Main Scene" type="Node2D" unique_id=11498450]
+[node name="Main Scene" type="Node" unique_id=1161146588]
 
 [node name="Diagram" parent="." unique_id=1444703970 instance=ExtResource("1_ig7tw")]
