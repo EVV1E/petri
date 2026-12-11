@@ -110,4 +110,6 @@ start = NodePath("../Transition2")
 end = NodePath("../Place2")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=623373171]
+limit_enabled = false
 script = ExtResource("5_5dqu6")
+zoom_min = 0.01

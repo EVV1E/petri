@@ -41,7 +41,20 @@ var grabbed_vertex: Vertex = null
 var grabbed_arc: Arc = null
 
 func _ready() -> void:
-	pass
+	# Custom standard cursors
+	Input.set_custom_mouse_cursor(preload("res://cursor/arrow.png"), Input.CURSOR_ARROW, Vector2(2.5, 3.5))
+	Input.set_custom_mouse_cursor(preload("res://cursor/pointer.png"), Input.CURSOR_POINTING_HAND, Vector2(8, 3.5))
+	Input.set_custom_mouse_cursor(preload("res://cursor/drag.png"), Input.CURSOR_DRAG, Vector2(11.5, 12.5))
+	Input.set_custom_mouse_cursor(preload("res://cursor/forbidden.png"), Input.CURSOR_FORBIDDEN, Vector2(9.5, 10.5))
+	Input.set_custom_mouse_cursor(preload("res://cursor/wait.png"), Input.CURSOR_BUSY, Vector2(9.5, 11))
+	
+	# Misused cursor shapes
+	Input.set_custom_mouse_cursor(preload("res://cursor/arc.png"), Input.CURSOR_CROSS, Vector2(12.5, 12.5))
+	Input.set_custom_mouse_cursor(preload("res://cursor/place.png"), Input.CURSOR_FDIAGSIZE, Vector2(2.5, 3.5))
+	Input.set_custom_mouse_cursor(preload("res://cursor/transition.png"), Input.CURSOR_BDIAGSIZE, Vector2(2.5, 3.5))
+	
+	simulation.started_firing.connect(update_cursor)
+	simulation.finished_firing.connect(update_cursor)
 
 func _process(delta: float) -> void:
 	pass
@@ -69,7 +82,6 @@ func switch_mode(n: InteractMode):
 	elif old == InteractMode.CONNECT_ARC:
 		dragged = null
 		arc_vis.visible = false
-		Input.set_default_cursor_shape()
 	elif old == InteractMode.ROTATE_TRANSITION:
 		(grabbed_vertex as Transition).show_handle = false
 		grabbed_vertex = null
@@ -88,9 +100,8 @@ func switch_mode(n: InteractMode):
 		var transition = (grabbed_vertex as Transition)
 		transition.show_handle = true
 		transition.handle_hovered = true
-	elif mode == InteractMode.CONNECT_ARC:
-		Input.set_default_cursor_shape(Input.CursorShape.CURSOR_CROSS)
 	
+	update_cursor()
 	force_hover_update()
 
 func _input(event: InputEvent) -> void:
@@ -152,6 +163,8 @@ func _input(event: InputEvent) -> void:
 					obj.remove_tween()
 					force_hover_update()
 	elif event is InputEventMouseMotion:
+		update_cursor()
+		
 		var mpos = camera.mouse_world_position()
 		if mode == InteractMode.PUT_PLACE:
 			place_vis.position = mpos
@@ -229,6 +242,30 @@ func _input(event: InputEvent) -> void:
 			switch_mode(InteractMode.SELECT)
 		elif event.keycode == Key.KEY_R and event.pressed:
 			switch_mode(InteractMode.RUN)
+
+func update_cursor():
+	if mode == InteractMode.PUT_PLACE:
+		Input.set_default_cursor_shape(Input.CURSOR_FDIAGSIZE)
+	elif mode == InteractMode.PUT_TRANSITION:
+		Input.set_default_cursor_shape(Input.CURSOR_BDIAGSIZE)
+	elif mode == InteractMode.CONNECT_ARC:
+		Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+	elif mode == InteractMode.GRAB_VERTEX:
+		Input.set_default_cursor_shape(Input.CURSOR_DRAG)
+	elif mode == InteractMode.RUN:
+		if simulation.firing != null:
+			Input.set_default_cursor_shape(Input.CURSOR_BUSY)
+			return
+		Input.set_default_cursor_shape()
+		var mpos = camera.mouse_world_position()
+		var h = get_object_under(mpos)
+		if h is Transition:
+			if simulation.is_live(h):
+				Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+			else:
+				Input.set_default_cursor_shape(Input.CURSOR_FORBIDDEN)
+	else:
+		Input.set_default_cursor_shape()
 
 func force_hover_update(): # HACK: update hover with synthetic motion event
 	_input(InputEventMouseMotion.new())

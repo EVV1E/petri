@@ -4,6 +4,9 @@ class_name SimulationCtrl
 @onready var diagram: Diagram = get_parent()
 var firing: Transition = null
 
+signal started_firing
+signal finished_firing
+
 func _ready() -> void:
 	pass
 
@@ -22,6 +25,7 @@ func reset():
 	for arc in diagram.arcs:
 		arc.show_placeholder = false
 		arc.remove_tokens()
+	firing = null
 
 func fire(transition: Transition):
 	if firing != null:
@@ -29,6 +33,7 @@ func fire(transition: Transition):
 	if not is_live(transition):
 		return
 	firing = transition
+	started_firing.emit()
 	
 	var incoming = arcs_into(transition)
 	if incoming.size() == 0:
@@ -83,6 +88,7 @@ func _finish_firing():
 	firing = null
 	for transition in diagram.transitions:
 		_update_live(transition)
+	finished_firing.emit()
 
 func _update_live(transition: Transition):
 	transition.live = is_live(transition)
