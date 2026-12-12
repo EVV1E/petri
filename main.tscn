@@ -32,7 +32,7 @@ script = ExtResource("1_0xm2m")
 
 [node name="Diagram" parent="SubViewportContainer/DiagramViewport" unique_id=1444703970 instance=ExtResource("1_ig7tw")]
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1766717187]
+[node name="ToolbarContainer" type="MarginContainer" parent="." unique_id=1766717187]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 44.0
@@ -42,11 +42,11 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1633098122]
+[node name="Toolbar" type="Panel" parent="ToolbarContainer" unique_id=1633098122]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h4hl8")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel" unique_id=94602822]
+[node name="ModeSelector" type="HBoxContainer" parent="ToolbarContainer/Toolbar" unique_id=94602822]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -57,7 +57,7 @@ offset_right = 146.0
 offset_bottom = 14.0
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=1976699517]
+[node name="SelectMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=1976699517]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Select"
@@ -65,7 +65,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("3_h2yge")
 
-[node name="Button2" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=615859222]
+[node name="PlaceMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=615859222]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Place"
@@ -73,7 +73,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("4_1bvp3")
 
-[node name="Button3" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=2069070314]
+[node name="TransitionMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=2069070314]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Transition"
@@ -81,7 +81,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("5_lquwl")
 
-[node name="Button4" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=333372776]
+[node name="WireMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=333372776]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Wire"
@@ -89,11 +89,11 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("6_7mycd")
 
-[node name="VSeparator" type="VSeparator" parent="MarginContainer/Panel/HBoxContainer" unique_id=219325621]
+[node name="VSeparator" type="VSeparator" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=219325621]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[node name="Button5" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=2078703168]
+[node name="RunMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=2078703168]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Run"
