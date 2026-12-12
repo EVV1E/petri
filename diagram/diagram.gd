@@ -15,6 +15,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func get_interact_ctrl() -> InteractCtrl:
+	return $InteractCtrl
+
 func get_arc_connecting(start: Vertex, end: Vertex) -> Arc:
 	return arcs.filter(func(a: Arc): return a.start == start and a.end == end).pop_front()
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dey35tsaqngo2" path="res://diagram/diagram_vp.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://calnvpt23b5lt" path="res://diagram/diagram.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://decufb1orbho6" path="res://ui/mode_switcher.gd" id="3_5vw27"]
 [ext_resource type="Texture2D" uid="uid://douhp7105hhno" path="res://ui/select-icon.svg" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://xeiphuau47mw" path="res://ui/place-icon.svg" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://v3wo56wmq2rw" path="res://ui/transition-icon.svg" id="5_lquwl"]
@@ -46,7 +47,7 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h4hl8")
 
-[node name="ModeSelector" type="HBoxContainer" parent="ToolbarContainer/Toolbar" unique_id=94602822]
+[node name="ModeSwitcher" type="HBoxContainer" parent="ToolbarContainer/Toolbar" unique_id=94602822 node_paths=PackedStringArray("diagram")]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -56,8 +57,10 @@ offset_top = -14.0
 offset_right = 146.0
 offset_bottom = 14.0
 grow_vertical = 2
+script = ExtResource("3_5vw27")
+diagram = NodePath("../../../SubViewportContainer/DiagramViewport/Diagram")
 
-[node name="SelectMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=1976699517]
+[node name="SelectMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=1976699517]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Select"
@@ -65,7 +68,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("3_h2yge")
 
-[node name="PlaceMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=615859222]
+[node name="PlaceMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=615859222]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Place"
@@ -73,7 +76,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("4_1bvp3")
 
-[node name="TransitionMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=2069070314]
+[node name="TransitionMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=2069070314]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Transition"
@@ -81,7 +84,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("5_lquwl")
 
-[node name="WireMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=333372776]
+[node name="WireMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=333372776]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Wire"
@@ -89,11 +92,11 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("6_7mycd")
 
-[node name="VSeparator" type="VSeparator" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=219325621]
+[node name="VSeparator" type="VSeparator" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=219325621]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[node name="RunMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSelector" unique_id=2078703168]
+[node name="RunMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=2078703168]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Run"

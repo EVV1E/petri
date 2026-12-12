@@ -21,6 +21,8 @@ var mode: InteractMode
 @onready var arc_vis: Node2D = $ArcVis
 @onready var transition_vis: Node2D = $TransitionVis
 
+signal mode_changed
+
 var selected: Object = null:
 	set(val):
 		selected = val
@@ -106,6 +108,8 @@ func switch_mode(n: InteractMode):
 	
 	update_cursor()
 	force_hover_update()
+	
+	mode_changed.emit(mode)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
