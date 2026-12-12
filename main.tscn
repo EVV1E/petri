@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dey35tsaqngo2" path="res://diagram/diagram_vp.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://calnvpt23b5lt" path="res://diagram/diagram.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://douhp7105hhno" path="res://select-icon.svg" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://xeiphuau47mw" path="res://place-icon.svg" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://v3wo56wmq2rw" path="res://transition-icon.svg" id="5_lquwl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4hl8"]
 bg_color = Color(0.3972758, 0.39727587, 0.39727545, 0.70980394)
@@ -30,7 +33,7 @@ script = ExtResource("1_0xm2m")
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1766717187]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 36.0
+offset_bottom = 44.0
 grow_horizontal = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
@@ -40,3 +43,35 @@ theme_override_constants/margin_bottom = 5
 [node name="Panel" type="Panel" parent="MarginContainer" unique_id=1633098122]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h4hl8")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel" unique_id=94602822]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 3.0
+offset_top = -14.0
+offset_right = 146.0
+offset_bottom = 14.0
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=1976699517]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+toggle_mode = true
+action_mode = 0
+icon = ExtResource("3_h2yge")
+
+[node name="Button2" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=615859222]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+toggle_mode = true
+action_mode = 0
+icon = ExtResource("4_1bvp3")
+
+[node name="Button3" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=2069070314]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+toggle_mode = true
+action_mode = 0
+icon = ExtResource("5_lquwl")
