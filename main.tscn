@@ -5,12 +5,13 @@
 [ext_resource type="Script" uid="uid://decufb1orbho6" path="res://ui/mode_switcher.gd" id="3_5vw27"]
 [ext_resource type="Texture2D" uid="uid://douhp7105hhno" path="res://ui/select-icon.svg" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://xeiphuau47mw" path="res://ui/place-icon.svg" id="4_1bvp3"]
+[ext_resource type="Theme" uid="uid://chcp41m0so6qh" path="res://ui/mode_button.theme" id="4_kek77"]
 [ext_resource type="Texture2D" uid="uid://v3wo56wmq2rw" path="res://ui/transition-icon.svg" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://b3oxrfh2x83c7" path="res://ui/wire-icon.svg" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://d0uswnlje6ppe" path="res://ui/run-icon.svg" id="7_272bh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4hl8"]
-bg_color = Color(0.3972758, 0.39727587, 0.39727545, 0.70980394)
+bg_color = Color(0.39607844, 0.39607844, 0.39607844, 0.49803922)
 border_color = Color(0.5152233, 0.51522356, 0.5152235, 1)
 
 [node name="Main Scene" type="Node" unique_id=1161146588]
@@ -64,6 +65,7 @@ diagram = NodePath("../../../SubViewportContainer/DiagramViewport/Diagram")
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Select"
+theme = ExtResource("4_kek77")
 toggle_mode = true
 action_mode = 0
 icon = ExtResource("3_h2yge")
@@ -72,6 +74,7 @@ icon = ExtResource("3_h2yge")
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Place"
+theme = ExtResource("4_kek77")
 toggle_mode = true
 action_mode = 0
 icon = ExtResource("4_1bvp3")
@@ -80,6 +83,7 @@ icon = ExtResource("4_1bvp3")
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Transition"
+theme = ExtResource("4_kek77")
 toggle_mode = true
 action_mode = 0
 icon = ExtResource("5_lquwl")
@@ -88,6 +92,7 @@ icon = ExtResource("5_lquwl")
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Wire"
+theme = ExtResource("4_kek77")
 toggle_mode = true
 action_mode = 0
 icon = ExtResource("6_7mycd")
@@ -100,6 +105,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Run"
+theme = ExtResource("4_kek77")
 toggle_mode = true
 action_mode = 0
 text = "Run"
