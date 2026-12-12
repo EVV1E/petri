@@ -22,17 +22,24 @@ func get_arc_connecting(start: Vertex, end: Vertex) -> Arc:
 	return arcs.filter(func(a: Arc): return a.start == start and a.end == end).pop_front()
 
 func connect_arc(start: Vertex, end: Vertex):
-	if start == end:
-		return
-	if get_arc_connecting(start, end) != null:
-		return
-	if (start is Place and end is Place) or (start is Transition and end is Transition):
+	if not could_connect_arc(start, end):
 		return
 	var arc: Arc = arc_scene.instantiate()
 	arc.start = start
 	arc.end = end
 	add_sibling(arc)
 	arcs.push_front(arc)
+
+func could_connect_arc(start: Vertex, end: Vertex) -> bool:
+	if start == null or end == null:
+		return false
+	if start == end:
+		return false
+	if get_arc_connecting(start, end) != null:
+		return false
+	if (start is Place and end is Place) or (start is Transition and end is Transition):
+		return false
+	return true
 
 func get_place_under(pos: Vector2) -> Place:
 	return places.filter(func(p: Place): return p.intersect_box(pos)).pop_front()

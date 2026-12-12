@@ -211,6 +211,8 @@ func _input(event: InputEvent) -> void:
 			grabbed_arc.set_tween(mpos)
 		elif mode == InteractMode.CONNECT_ARC:
 			arc_vis.end_pos = mpos
+			var end = diagram.get_vertex_under(mpos)
+			arc_vis.connectable = diagram.could_connect_arc(dragged, end)
 		elif mode == InteractMode.ROTATE_TRANSITION:
 			grabbed_vertex.look_at(mpos)
 			grabbed_vertex.rotation = fmod(grabbed_vertex.rotation + initial_rotation, TAU)

@@ -9,6 +9,10 @@ var end_pos: Vector2 = Vector2.INF:
 	set(val):
 		end_pos = val
 		queue_redraw()
+var connectable: bool = false:
+	set(val):
+		connectable = val
+		queue_redraw()
 
 func _ready() -> void:
 	queue_redraw()
@@ -18,7 +22,10 @@ func _draw() -> void:
 		return
 	var color = Color.GREEN
 	color.a = 0.5
-	draw_line(start_pos, end_pos, color, 5)
+	if connectable:
+		draw_line(start_pos, end_pos, color, 5)
+	else:
+		draw_dashed_line(start_pos, end_pos, color, 5, 10)
 	_draw_arrow(color)
 
 func _draw_arrow(color: Color):
