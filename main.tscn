@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://douhp7105hhno" path="res://select-icon.svg" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://xeiphuau47mw" path="res://place-icon.svg" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://v3wo56wmq2rw" path="res://transition-icon.svg" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b3oxrfh2x83c7" path="res://wire-icon.svg" id="6_7mycd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4hl8"]
 bg_color = Color(0.3972758, 0.39727587, 0.39727545, 0.70980394)
@@ -58,6 +59,7 @@ grow_vertical = 2
 [node name="Button" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=1976699517]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
+tooltip_text = "Select"
 toggle_mode = true
 action_mode = 0
 icon = ExtResource("3_h2yge")
@@ -65,6 +67,7 @@ icon = ExtResource("3_h2yge")
 [node name="Button2" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=615859222]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
+tooltip_text = "Place"
 toggle_mode = true
 action_mode = 0
 icon = ExtResource("4_1bvp3")
@@ -72,6 +75,15 @@ icon = ExtResource("4_1bvp3")
 [node name="Button3" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=2069070314]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
+tooltip_text = "Transition"
 toggle_mode = true
 action_mode = 0
 icon = ExtResource("5_lquwl")
+
+[node name="Button4" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=333372776]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+tooltip_text = "Wire"
+toggle_mode = true
+action_mode = 0
+icon = ExtResource("6_7mycd")
