@@ -36,9 +36,6 @@ var required_tokens: int = 0
 func _ready() -> void:
 	super._ready()
 
-func _process(delta: float) -> void:
-	pass
-
 func _draw() -> void:
 	var color = Color.GREEN
 	if hovered:

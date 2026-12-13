@@ -10,9 +10,6 @@ signal finished_firing
 func _ready() -> void:
 	pass
 
-func _process(delta: float) -> void:
-	pass
-
 func start():
 	for transition in diagram.transitions:
 		_update_live(transition)

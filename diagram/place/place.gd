@@ -19,7 +19,6 @@ var tokens: int = 0:
 			return
 		tokens = val
 		queue_redraw()
-var size_mod: float = 1
 var selected: bool = false:
 	set(val):
 		selected = val
@@ -27,11 +26,6 @@ var selected: bool = false:
 
 func _ready() -> void:
 	super._ready()
-
-func _process(delta: float) -> void:
-	#size_mod = 1 + 0.05 * sin(Time.get_ticks_msec() / 400.0)
-	#queue_redraw()
-	pass
 
 func _draw() -> void:
 	var font = ThemeDB.fallback_font
@@ -41,8 +35,8 @@ func _draw() -> void:
 	if hovered:
 		color = color.lightened(0.55)
 	
-	draw_circle(Vector2(0, 0), RADIUS * size_mod, Color.WHITE)
-	draw_circle(Vector2(0, 0), RADIUS * size_mod, color, false, 7)
+	draw_circle(Vector2(0, 0), RADIUS, Color.WHITE)
+	draw_circle(Vector2(0, 0), RADIUS, color, false, 7)
 	
 	if tokens == 1:
 		_draw_token(Vector2(0, 0))

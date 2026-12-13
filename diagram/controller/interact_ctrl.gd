@@ -61,9 +61,6 @@ func _ready() -> void:
 	var vp = get_viewport() as DiagramViewport
 	vp.mouse_exited.connect(reset_hovered) # HACK: Make sure nothing appears hovered when mouse exits diagram
 
-func _process(delta: float) -> void:
-	pass
-
 func switch_mode(n: InteractMode):
 	if n == mode:
 		return

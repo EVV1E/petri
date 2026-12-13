@@ -12,9 +12,6 @@ class_name Diagram
 func _ready() -> void:
 	pass
 
-func _process(delta: float) -> void:
-	pass
-
 func get_interact_ctrl() -> InteractCtrl:
 	return $InteractCtrl
 
