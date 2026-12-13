@@ -65,6 +65,9 @@ func _fire_output_tokens(delay: bool):
 	if delay:
 		await get_tree().create_timer(0.25).timeout
 	
+	if firing == null:
+		return
+	
 	for arc in outgoing:
 		firing.required_tokens += arc.weight
 		
