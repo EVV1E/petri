@@ -12,6 +12,16 @@ class_name Diagram
 func _ready() -> void:
 	pass
 
+func clear():
+	places.map(func(p: Place): p.queue_free())
+	places.clear()
+	
+	transitions.map(func(t: Transition): t.queue_free())
+	transitions.clear()
+	
+	arcs.map(func(a: Arc): a.queue_free())
+	arcs.clear()
+
 func get_interact_ctrl() -> InteractCtrl:
 	return $InteractCtrl
 
