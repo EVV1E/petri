@@ -22,6 +22,60 @@ func clear():
 	arcs.map(func(a: Arc): a.queue_free())
 	arcs.clear()
 
+func serialize() -> String:
+	var data = {
+		"places": [],
+		"transitions": [],
+	}
+	for place in places:
+		data["places"].push_back(place.serialize())
+	for transition in transitions:
+		data["transitions"].push_back(transition.serialize())
+	
+	return JSON.stringify(data)
+
+func deserialize(s: String) -> bool:
+	clear()
+	
+	var data = JSON.parse_string(s)
+	if typeof(data) != TYPE_DICTIONARY:
+		push_error("Diagram JSON: parse failed or invalid data")
+		return false
+	
+	var p_arr = data.get("places")
+	if typeof(p_arr) != TYPE_ARRAY:
+		push_error("Diagram JSON: places field missing or invalid")
+		return false
+	for p in p_arr:
+		_deserialize_place(p)
+	
+	var t_arr = data.get("transitions")
+	if typeof(t_arr) != TYPE_ARRAY:
+		push_error("Diagram JSON: transitions field missing or invalid")
+		return false
+	for t in t_arr:
+		_deserialize_transition(t)
+	
+	return true
+
+func _deserialize_place(d: Variant) -> bool:
+	var place: Place = place_scene.instantiate()
+	if not place.deserialize(d):
+		place.queue_free()
+		return false
+	add_child(place)
+	places.append(place)
+	return true
+
+func _deserialize_transition(d: Variant) -> bool:
+	var transition: Transition = transition_scene.instantiate()
+	if not transition.deserialize(d):
+		transition.queue_free()
+		return false
+	add_child(transition)
+	transitions.append(transition)
+	return true
+
 func get_interact_ctrl() -> InteractCtrl:
 	return $InteractCtrl
 
@@ -34,7 +88,7 @@ func connect_arc(start: Vertex, end: Vertex):
 	var arc: Arc = arc_scene.instantiate()
 	arc.start = start
 	arc.end = end
-	add_sibling(arc)
+	add_child(arc)
 	arcs.push_front(arc)
 
 func could_connect_arc(start: Vertex, end: Vertex) -> bool:
@@ -86,14 +140,14 @@ func spawn_place(pos: Vector2):
 	var place: Place = place_scene.instantiate()
 	place.id = _new_place_id()
 	place.position = pos
-	add_sibling(place)
+	add_child(place)
 	places.append(place)
 
 func spawn_transition(pos: Vector2):
 	var transition: Transition = transition_scene.instantiate()
 	transition.id = _new_transition_id()
 	transition.position = pos
-	add_sibling(transition)
+	add_child(transition)
 	transitions.append(transition)
 
 func _new_place_id() -> int:

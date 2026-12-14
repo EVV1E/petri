@@ -60,5 +60,53 @@ func _draw_token(place: Vector2):
 	const dot_size = 15
 	draw_circle(place, dot_size, Color.BLACK, true, -1, false)
 
+func serialize() -> Dictionary:
+	var data = {
+		"id": id,
+		"position": [
+			position.x,
+			position.y,
+		],
+		"tokens": initial_tokens,
+	}
+	return data
+
+func deserialize(data: Variant) -> bool:
+	if typeof(data) != TYPE_DICTIONARY:
+		# parse failed (returned null) or json invalid
+		push_error("Place JSON: failed to parse")
+		return false
+	
+	var i = data.get("id")
+	if typeof(i) != TYPE_FLOAT:
+		push_error("Place JSON: id field missing or invalid")
+		return false
+	i = int(i)
+	if i < 1:
+		push_error("Place JSON: id field invalid")
+		return false
+	id = i
+	
+	var p = data.get("position")
+	if typeof(p) != TYPE_ARRAY or p.size() != 2:
+		push_error("Place JSON: position field missing or invalid")
+		return false
+	if typeof(p[0]) != TYPE_FLOAT or typeof(p[1]) != TYPE_FLOAT:
+		push_error("Place JSON: position array invalid")
+		return false
+	position = Vector2(p[0], p[1])
+	
+	var t = data.get("tokens")
+	if typeof(t) != TYPE_FLOAT:
+		push_error("Place JSON: tokens field missing or invalid")
+		return false
+	t = int(t)
+	if t < 0:
+		push_error("Place JSON: tokens field invalid")
+		return false
+	initial_tokens = t
+	
+	return true
+
 func intersect(pos: Vector2) -> bool:
 	return (position - pos).length_squared() < RADIUS ** 2

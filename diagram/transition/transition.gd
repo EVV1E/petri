@@ -58,3 +58,47 @@ func _draw_hatching():
 		draw_line(Vector2(x1, y1), Vector2(x2, y2), Color.GRAY, 5)
 	
 	draw_rect(Rect2(-WIDTH/2, -SIZE/2, WIDTH, SIZE), Color.GRAY, false, 5)
+
+func serialize() -> Dictionary:
+	var data = {
+		"id": id,
+		"position": [
+			position.x,
+			position.y,
+		],
+		"rotation": rotation,
+	}
+	return data
+
+func deserialize(data: Variant) -> bool:
+	if typeof(data) != TYPE_DICTIONARY:
+		# parse failed (returned null) or json invalid
+		push_error("Transition JSON: failed to parse")
+		return false
+	
+	var i = data.get("id")
+	if typeof(i) != TYPE_FLOAT:
+		push_error("Transition JSON: id field missing or invalid")
+		return false
+	i = int(i)
+	if i < 1:
+		push_error("Transition JSON: id field invalid")
+		return false
+	id = i
+	
+	var p = data.get("position")
+	if typeof(p) != TYPE_ARRAY or p.size() != 2:
+		push_error("Transition JSON: position field missing or invalid")
+		return false
+	if typeof(p[0]) != TYPE_FLOAT or typeof(p[1]) != TYPE_FLOAT:
+		push_error("Transition JSON: position array invalid")
+		return false
+	position = Vector2(p[0], p[1])
+	
+	var r = data.get("rotation")
+	if typeof(r) != TYPE_FLOAT:
+		push_error("Transition JSON: rotation field missing or invalid")
+		return false
+	rotation = fmod(r, TAU)
+	
+	return true

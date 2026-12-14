@@ -248,6 +248,14 @@ func _input(event: InputEvent) -> void:
 			switch_mode(InteractMode.SELECT)
 		elif event.keycode == Key.KEY_R and event.pressed:
 			switch_mode(InteractMode.RUN)
+		elif event.keycode == Key.KEY_V and event.pressed:
+			var data = diagram.serialize()
+			print(data)
+			
+			var main: Node = load("res://main.tscn").instantiate()
+			get_tree().change_scene_to_node(main)
+			var ndiagram = main.find_child("Diagram")
+			ndiagram.ready.connect(func(): ndiagram.deserialize(data))
 
 func update_cursor():
 	if mode == InteractMode.PUT_PLACE:
