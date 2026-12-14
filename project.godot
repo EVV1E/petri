@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 Petri="*uid://dxsn8letkatn6"
 
+[display]
+
+display_server/driver.linuxbsd="wayland"
+
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true
