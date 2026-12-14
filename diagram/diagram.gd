@@ -56,7 +56,24 @@ func deserialize(s: String) -> bool:
 	for t in t_arr:
 		_deserialize_transition(t)
 	
+	_dedup_place_ids()
+	_dedup_transition_ids()
+	
 	return true
+
+func _dedup_place_ids():
+	var seen: Array[int] = []
+	for place in places:
+		if place.id in seen:
+			place.id = _new_place_id()
+		seen.push_back(place.id)
+
+func _dedup_transition_ids():
+	var seen: Array[int] = []
+	for transition in transitions:
+		if transition.id in seen:
+			transition.id = _new_transition_id()
+		seen.push_back(transition.id)
 
 func _deserialize_place(d: Variant) -> bool:
 	var place: Place = place_scene.instantiate()
