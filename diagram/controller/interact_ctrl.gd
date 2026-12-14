@@ -252,9 +252,7 @@ func _input(event: InputEvent) -> void:
 			var data = diagram.serialize()
 			print(data)
 			
-			var main: Node = load("res://main.tscn").instantiate()
-			get_tree().change_scene_to_node(main)
-			var ndiagram = main.find_child("Diagram")
+			var ndiagram = Petri.restart()
 			ndiagram.ready.connect(func(): ndiagram.deserialize(data))
 
 func update_cursor():
