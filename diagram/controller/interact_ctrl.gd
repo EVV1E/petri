@@ -257,6 +257,8 @@ func _input(event: InputEvent) -> void:
 			
 			var ndiagram = Petri.restart()
 			ndiagram.ready.connect(func(): ndiagram.deserialize(data))
+	elif event is InputEventMagnifyGesture:
+		camera.do_zoom(event.position, event.factor)
 
 func update_cursor():
 	if mode == InteractMode.PUT_PLACE:
