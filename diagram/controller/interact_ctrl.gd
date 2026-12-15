@@ -42,6 +42,8 @@ var initial_rotation: float = 0
 var grabbed_vertex: Vertex = null
 var grabbed_arc: Arc = null
 
+var accum_scroll_delta: float = 0
+
 func _ready() -> void:
 	# Custom standard cursors
 	Input.set_custom_mouse_cursor(preload("res://cursor/pointer.png"), Input.CURSOR_POINTING_HAND, Vector2(8, 3.5))
@@ -257,8 +259,17 @@ func _input(event: InputEvent) -> void:
 			
 			var ndiagram = Petri.restart()
 			ndiagram.ready.connect(func(): ndiagram.deserialize(data))
-	elif event is InputEventMagnifyGesture:
-		camera.do_zoom(event.position, event.factor)
+	elif event is InputEventPanGesture:
+		accum_scroll_delta += event.delta.y
+		if abs(accum_scroll_delta) > 10:
+			var scroll_event = InputEventMouseButton.new()
+			scroll_event.pressed = true
+			if accum_scroll_delta < 0:
+				scroll_event.button_index = MOUSE_BUTTON_WHEEL_UP
+			else:
+				scroll_event.button_index = MOUSE_BUTTON_WHEEL_DOWN
+			_input(scroll_event)
+			accum_scroll_delta = 0
 
 func update_cursor():
 	if mode == InteractMode.PUT_PLACE:
