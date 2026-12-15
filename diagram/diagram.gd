@@ -26,11 +26,14 @@ func serialize() -> String:
 	var data = {
 		"places": [],
 		"transitions": [],
+		"arcs": [],
 	}
 	for place in places:
 		data["places"].push_back(place.serialize())
 	for transition in transitions:
 		data["transitions"].push_back(transition.serialize())
+	for arc in arcs:
+		data["arcs"].push_back(_serialize_arc(arc))
 	
 	return JSON.stringify(data)
 
@@ -58,6 +61,17 @@ func deserialize(s: String) -> bool:
 	
 	_dedup_place_ids()
 	_dedup_transition_ids()
+	
+	# if deduplication happend, ids might have been changed.
+	# this should never happen anyways with normal data, so just pretend that
+	# step never occurred.
+	
+	var a_arr = data.get("arcs")
+	if typeof(a_arr) != TYPE_ARRAY:
+		push_error("Diagram JSON: arcs field missing or invalid")
+		return false
+	for a in a_arr:
+		_deserialize_arc(a)
 	
 	return true
 
@@ -93,20 +107,125 @@ func _deserialize_transition(d: Variant) -> bool:
 	transitions.append(transition)
 	return true
 
+func _serialize_arc(arc: Arc) -> Dictionary:
+	var place: Place
+	var transition: Transition
+	var p2t: bool
+	
+	if arc.start is Place:
+		place = arc.start
+		transition = arc.end
+		p2t = true
+	else:
+		transition = arc.start
+		place = arc.end
+		p2t = false
+	
+	var data = {
+		"place": place.id,
+		"transition": transition.id,
+		"p2t": p2t,
+		"weight": arc.weight,
+	}
+	
+	if arc.tween != null:
+		data["tween"] = [
+			arc.tween.position.x,
+			arc.tween.position.y,
+		]
+	
+	return data
+
+func _deserialize_arc(data: Dictionary) -> bool:
+	var p = data.get("place")
+	if typeof(p) != TYPE_FLOAT:
+		push_error("Arc JSON: place field invalid or missing")
+		return false
+	p = int(p)
+	if p < 1:
+		push_error("Arc JSON: place field invalid")
+		return false
+	
+	var place: Place = null
+	for _place in places:
+		if _place.id == p:
+			place = _place
+			break
+	if place == null:
+		push_error("Arc JSON: place doesn't exist")
+		return false
+	
+	var t = data.get("transition")
+	if typeof(t) != TYPE_FLOAT:
+		push_error("Arc JSON: transition field invalid or missing")
+		return false
+	t = int(t)
+	if t < 1:
+		push_error("Arc JSON: transition field invalid")
+		return false
+	
+	var transition: Transition = null
+	for _transition in transitions:
+		if _transition.id == t:
+			transition = _transition
+			break
+	if transition == null:
+		push_error("Arc JSON: transition doesn't exist")
+		return false
+	
+	var p2t = data.get("p2t")
+	if typeof(p2t) != TYPE_BOOL:
+		push_error("Arc JSON: p2t field invalid or missing")
+		return false
+	
+	var weight = data.get("weight")
+	if typeof(weight) != TYPE_FLOAT:
+		push_error("Arc JSON: weight field invalid or missing")
+		return false
+	weight = int(weight)
+	if weight < 1:
+		push_error("Arc JSON: weight field invalid")
+		return false
+	
+	var tween: Vector2 = Vector2.INF
+	var tw = data.get("tween")
+	if tw != null:
+		if typeof(tw) != TYPE_ARRAY or tw.size() != 2:
+			push_error("Arc JSON: tween field invalid")
+			return false
+		tween = Vector2(tw[0], tw[1])
+	
+	var start: Vertex
+	var end: Vertex
+	if p2t == true:
+		start = place
+		end = transition
+	else:
+		start = transition
+		end = place
+	
+	var arc = connect_arc(start, end)
+	if tween.is_finite():
+		arc.set_tween(tween)
+	arc.weight = weight
+	
+	return true
+
 func get_interact_ctrl() -> InteractCtrl:
 	return $InteractCtrl
 
 func get_arc_connecting(start: Vertex, end: Vertex) -> Arc:
 	return arcs.filter(func(a: Arc): return a.start == start and a.end == end).pop_front()
 
-func connect_arc(start: Vertex, end: Vertex):
+func connect_arc(start: Vertex, end: Vertex) -> Arc:
 	if not could_connect_arc(start, end):
-		return
+		return null
 	var arc: Arc = arc_scene.instantiate()
 	arc.start = start
 	arc.end = end
 	add_child(arc)
 	arcs.push_front(arc)
+	return arc
 
 func could_connect_arc(start: Vertex, end: Vertex) -> bool:
 	if start == null or end == null:
