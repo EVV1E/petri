@@ -44,7 +44,6 @@ var grabbed_arc: Arc = null
 
 func _ready() -> void:
 	# Custom standard cursors
-	Input.set_custom_mouse_cursor(preload("res://cursor/arrow.png"), Input.CURSOR_ARROW, Vector2(2.5, 3.5))
 	Input.set_custom_mouse_cursor(preload("res://cursor/pointer.png"), Input.CURSOR_POINTING_HAND, Vector2(8, 3.5))
 	Input.set_custom_mouse_cursor(preload("res://cursor/drag.png"), Input.CURSOR_DRAG, Vector2(11.5, 12.5))
 	Input.set_custom_mouse_cursor(preload("res://cursor/forbidden.png"), Input.CURSOR_FORBIDDEN, Vector2(9.5, 10.5))
@@ -54,6 +53,10 @@ func _ready() -> void:
 	Input.set_custom_mouse_cursor(preload("res://cursor/arc.png"), Input.CURSOR_CROSS, Vector2(12.5, 12.5))
 	Input.set_custom_mouse_cursor(preload("res://cursor/place.png"), Input.CURSOR_FDIAGSIZE, Vector2(2.5, 3.5))
 	Input.set_custom_mouse_cursor(preload("res://cursor/transition.png"), Input.CURSOR_BDIAGSIZE, Vector2(2.5, 3.5))
+	
+	# Normal arrow cursor
+	# Set this here because on Wayland somehow the last registered cursor is the one set initially.
+	Input.set_custom_mouse_cursor(preload("res://cursor/arrow.png"), Input.CURSOR_ARROW, Vector2(2.5, 3.5))
 	
 	simulation.started_firing.connect(update_cursor)
 	simulation.finished_firing.connect(update_cursor)
