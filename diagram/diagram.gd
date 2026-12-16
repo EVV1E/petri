@@ -205,9 +205,10 @@ func _deserialize_arc(data: Dictionary) -> bool:
 		end = place
 	
 	var arc = connect_arc(start, end)
-	if tween.is_finite():
-		arc.set_tween(tween)
-	arc.weight = weight
+	if arc != null:
+		if tween.is_finite():
+			arc.set_tween(tween)
+		arc.weight = weight
 	
 	return true
 
