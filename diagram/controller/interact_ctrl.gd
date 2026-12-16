@@ -115,150 +115,16 @@ func switch_mode(n: InteractMode):
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			camera.mouse_zoom_in()
-		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			camera.mouse_zoom_out()
-		elif event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			if mode == InteractMode.PUT_PLACE:
-				diagram.spawn_place(camera.mouse_world_position())
-			elif mode == InteractMode.PUT_TRANSITION:
-				diagram.spawn_transition(camera.mouse_world_position())
-			elif mode == InteractMode.CONNECT_ARC:
-				var mpos = camera.mouse_world_position()
-				dragged = diagram.get_vertex_under(mpos)
-				arc_vis.visible = true
-				arc_vis.start_pos = mpos
-				arc_vis.end_pos = mpos
-				
-				if dragged != null:
-					arc_vis.start_pos = dragged.position
-			elif mode == InteractMode.SELECT:
-				var mpos = camera.mouse_world_position()
-				var h = get_object_under(mpos)
-				if h != null:
-					dragged = h
-					drag_start = mouse_pos_vp()
-					drag_start_world = mpos
-			elif mode == InteractMode.RUN:
-				var mpos = camera.mouse_world_position()
-				var h = get_object_under(mpos)
-				if h is Transition:
-					simulation.fire(h)
-		elif !event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			if mode == InteractMode.GRAB_VERTEX:
-				switch_mode(InteractMode.SELECT)
-			elif mode == InteractMode.ROTATE_TRANSITION:
-				switch_mode(InteractMode.SELECT)
-			elif mode == InteractMode.GRAB_ARC:
-				switch_mode(InteractMode.SELECT)
-			elif mode == InteractMode.SELECT:
-				selected = dragged
-				dragged = null
-				drag_start = Vector2.INF
-				drag_start_world = Vector2.INF
-			elif mode == InteractMode.CONNECT_ARC:
-				var mpos = camera.mouse_world_position()
-				var end = diagram.get_vertex_under(mpos)
-				if dragged != null and end != null:
-					diagram.connect_arc(dragged, end)
-				dragged = null
-				arc_vis.visible = false
-		elif event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-			if mode == InteractMode.SELECT:
-				var mpos = camera.mouse_world_position()
-				var obj = get_object_under(mpos)
-				if obj is Arc:
-					obj.remove_tween()
-					force_hover_update()
+		if event.pressed:
+			_on_mouse_pressed(event)
+		else:
+			_on_mouse_released(event)
 	elif event is InputEventMouseMotion:
 		update_cursor()
-		
-		var mpos = camera.mouse_world_position()
-		if mode == InteractMode.PUT_PLACE:
-			place_vis.position = mpos
-		elif mode == InteractMode.PUT_TRANSITION:
-			transition_vis.position = mpos
-		elif mode == InteractMode.SELECT:
-			if dragged != null and (mouse_pos_vp() - drag_start).length_squared() > 10 ** 2:
-				if dragged is Vertex:
-					grabbed_vertex = dragged
-					
-					if hovering_rotate_handle(drag_start_world, grabbed_vertex):
-						var rotation_offset = (drag_start_world - grabbed_vertex.position).angle()
-						initial_rotation = grabbed_vertex.rotation - rotation_offset
-						switch_mode(InteractMode.ROTATE_TRANSITION)
-						return
-					
-					switch_mode(InteractMode.GRAB_VERTEX)
-					return
-				elif dragged is Arc:
-					grabbed_arc = dragged
-					switch_mode(InteractMode.GRAB_ARC)
-					return
-			var h = get_object_under(mpos)
-			for arc in diagram.arcs:
-				arc.hovered = arc == h
-			for transition in diagram.transitions:
-				transition.hovered = transition == h
-				transition.handle_hovered = false
-			for place in diagram.places:
-				place.hovered = place == h
-			if hovering_rotate_handle(mpos, selected):
-				selected.hovered = false
-				(selected as Transition).handle_hovered = true
-		elif mode == InteractMode.GRAB_VERTEX:
-			diagram.move_vertex(grabbed_vertex, mpos)
-		elif mode == InteractMode.GRAB_ARC:
-			grabbed_arc.set_tween(mpos)
-		elif mode == InteractMode.CONNECT_ARC:
-			arc_vis.end_pos = mpos
-			var end = diagram.get_vertex_under(mpos)
-			arc_vis.connectable = diagram.could_connect_arc(dragged, end)
-		elif mode == InteractMode.ROTATE_TRANSITION:
-			grabbed_vertex.look_at(mpos)
-			grabbed_vertex.rotation = fmod(grabbed_vertex.rotation + initial_rotation, TAU)
+		_on_mouse_moved(event)
 	elif event is InputEventKey:
-		if mode == InteractMode.SELECT:
-			if event.keycode == Key.KEY_BACKSPACE and event.pressed:
-				if selected is Vertex:
-					diagram.delete_vertex(selected)
-				elif selected is Arc:
-					diagram.delete_arc(selected)
-				selected = null
-				dragged = null
-			elif event.keycode == Key.KEY_UP and event.pressed:
-				if selected is Place:
-					selected.initial_tokens += 1
-				elif selected is Arc:
-					selected.weight += 1
-			elif event.keycode == Key.KEY_DOWN and event.pressed:
-				if selected is Place:
-					selected.initial_tokens -= 1
-				elif selected is Arc:
-					selected.weight -= 1
-			elif event.keycode == Key.KEY_PAGEUP and event.pressed:
-				if selected is Place or selected is Transition:
-					diagram.set_id(selected, selected.id + 1)
-			elif event.keycode == Key.KEY_PAGEDOWN and event.pressed:
-				if selected is Place or selected is Transition:
-					diagram.set_id(selected, selected.id - 1)
-		if event.keycode == Key.KEY_A and event.pressed:
-			switch_mode(InteractMode.PUT_PLACE)
-		elif event.keycode == Key.KEY_D and event.pressed:
-			switch_mode(InteractMode.PUT_TRANSITION)
-		elif event.keycode == Key.KEY_W and event.pressed:
-			switch_mode(InteractMode.CONNECT_ARC)
-		elif event.keycode == Key.KEY_ESCAPE and event.pressed:
-			switch_mode(InteractMode.SELECT)
-		elif event.keycode == Key.KEY_R and event.pressed:
-			switch_mode(InteractMode.RUN)
-		elif event.keycode == Key.KEY_V and event.pressed:
-			var data = diagram.serialize()
-			print(data)
-			
-			var ndiagram = Petri.restart()
-			ndiagram.ready.connect(func(): ndiagram.deserialize(data))
+		if event.pressed and event.get_modifiers_mask() == 0:
+			_on_key_pressed(event)
 	elif event is InputEventPanGesture:
 		accum_scroll_delta += event.delta.y
 		if abs(accum_scroll_delta) > 10:
@@ -270,6 +136,172 @@ func _input(event: InputEvent) -> void:
 				scroll_event.button_index = MOUSE_BUTTON_WHEEL_DOWN
 			_input(scroll_event)
 			accum_scroll_delta = 0
+
+func _on_mouse_pressed(event: InputEventMouseButton):
+	if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		camera.mouse_zoom_in()
+	elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		camera.mouse_zoom_out()
+	elif event.button_index == MOUSE_BUTTON_LEFT:
+		_on_left_click(event)
+	elif event.button_index == MOUSE_BUTTON_RIGHT:
+		_on_right_click(event)
+
+func _on_left_click(_event: InputEventMouseButton):
+	if mode == InteractMode.PUT_PLACE:
+		diagram.spawn_place(camera.mouse_world_position())
+	elif mode == InteractMode.PUT_TRANSITION:
+		diagram.spawn_transition(camera.mouse_world_position())
+	elif mode == InteractMode.CONNECT_ARC:
+		var mpos = camera.mouse_world_position()
+		dragged = diagram.get_vertex_under(mpos)
+		arc_vis.visible = true
+		arc_vis.start_pos = mpos
+		arc_vis.end_pos = mpos
+		
+		if dragged != null:
+			arc_vis.start_pos = dragged.position
+	elif mode == InteractMode.SELECT:
+		var mpos = camera.mouse_world_position()
+		var h = get_object_under(mpos)
+		if h != null:
+			dragged = h
+			drag_start = mouse_pos_vp()
+			drag_start_world = mpos
+	elif mode == InteractMode.RUN:
+		var mpos = camera.mouse_world_position()
+		var h = get_object_under(mpos)
+		if h is Transition:
+			simulation.fire(h)
+
+func _on_right_click(_event: InputEventMouseButton):
+	if mode == InteractMode.SELECT:
+		var mpos = camera.mouse_world_position()
+		var obj = get_object_under(mpos)
+		if obj is Arc:
+			obj.remove_tween()
+			force_hover_update()
+
+func _on_mouse_released(event: InputEventMouseButton):
+	if event.button_index == MOUSE_BUTTON_LEFT:
+		if mode == InteractMode.GRAB_VERTEX:
+			switch_mode(InteractMode.SELECT)
+		elif mode == InteractMode.ROTATE_TRANSITION:
+			switch_mode(InteractMode.SELECT)
+		elif mode == InteractMode.GRAB_ARC:
+			switch_mode(InteractMode.SELECT)
+		elif mode == InteractMode.SELECT:
+			selected = dragged
+			dragged = null
+			drag_start = Vector2.INF
+			drag_start_world = Vector2.INF
+		elif mode == InteractMode.CONNECT_ARC:
+			var mpos = camera.mouse_world_position()
+			var end = diagram.get_vertex_under(mpos)
+			if dragged != null and end != null:
+				diagram.connect_arc(dragged, end)
+			dragged = null
+			arc_vis.visible = false
+
+func _on_mouse_moved(event: InputEventMouseMotion):
+	var mpos = camera.mouse_world_position()
+	if mode == InteractMode.PUT_PLACE:
+		place_vis.position = mpos
+	elif mode == InteractMode.PUT_TRANSITION:
+		transition_vis.position = mpos
+	elif mode == InteractMode.SELECT:
+		_on_mouse_moved_select_mode(event)
+	elif mode == InteractMode.GRAB_VERTEX:
+		diagram.move_vertex(grabbed_vertex, mpos)
+	elif mode == InteractMode.GRAB_ARC:
+		grabbed_arc.set_tween(mpos)
+	elif mode == InteractMode.CONNECT_ARC:
+		arc_vis.end_pos = mpos
+		var end = diagram.get_vertex_under(mpos)
+		arc_vis.connectable = diagram.could_connect_arc(dragged, end)
+	elif mode == InteractMode.ROTATE_TRANSITION:
+		grabbed_vertex.look_at(mpos)
+		grabbed_vertex.rotation = fmod(grabbed_vertex.rotation + initial_rotation, TAU)
+
+func _on_mouse_moved_select_mode(_event: InputEventMouseMotion):
+	var mpos = camera.mouse_world_position()
+	if dragged != null and (mouse_pos_vp() - drag_start).length_squared() > 10 ** 2:
+		_on_dragged_select_mode()
+	var h = get_object_under(mpos)
+	for arc in diagram.arcs:
+		arc.hovered = arc == h
+	for transition in diagram.transitions:
+		transition.hovered = transition == h
+		transition.handle_hovered = false
+	for place in diagram.places:
+		place.hovered = place == h
+	if hovering_rotate_handle(mpos, selected):
+		selected.hovered = false
+		(selected as Transition).handle_hovered = true
+
+func _on_dragged_select_mode() -> bool:
+	if dragged is Vertex:
+		grabbed_vertex = dragged
+		
+		if hovering_rotate_handle(drag_start_world, grabbed_vertex):
+			var rotation_offset = (drag_start_world - grabbed_vertex.position).angle()
+			initial_rotation = grabbed_vertex.rotation - rotation_offset
+			switch_mode(InteractMode.ROTATE_TRANSITION)
+			return true
+		
+		switch_mode(InteractMode.GRAB_VERTEX)
+		return true
+	elif dragged is Arc:
+		grabbed_arc = dragged
+		switch_mode(InteractMode.GRAB_ARC)
+		return true
+	
+	return false
+
+func _on_key_pressed(event: InputEventKey):
+	if mode == InteractMode.SELECT:
+		_on_key_pressed_select_mode(event)
+	if event.keycode == Key.KEY_A:
+		switch_mode(InteractMode.PUT_PLACE)
+	elif event.keycode == Key.KEY_D:
+		switch_mode(InteractMode.PUT_TRANSITION)
+	elif event.keycode == Key.KEY_W:
+		switch_mode(InteractMode.CONNECT_ARC)
+	elif event.keycode == Key.KEY_ESCAPE:
+		switch_mode(InteractMode.SELECT)
+	elif event.keycode == Key.KEY_R:
+		switch_mode(InteractMode.RUN)
+	elif event.keycode == Key.KEY_V:
+		var data = diagram.serialize()
+		print(data)
+		
+		var ndiagram = Petri.restart()
+		ndiagram.ready.connect(func(): ndiagram.deserialize(data))
+
+func _on_key_pressed_select_mode(event: InputEventKey):
+	if event.keycode == Key.KEY_BACKSPACE:
+		if selected is Vertex:
+			diagram.delete_vertex(selected)
+		elif selected is Arc:
+			diagram.delete_arc(selected)
+		selected = null
+		dragged = null
+	elif event.keycode == Key.KEY_UP:
+		if selected is Place:
+			selected.initial_tokens += 1
+		elif selected is Arc:
+			selected.weight += 1
+	elif event.keycode == Key.KEY_DOWN:
+		if selected is Place:
+			selected.initial_tokens -= 1
+		elif selected is Arc:
+			selected.weight -= 1
+	elif event.keycode == Key.KEY_PAGEUP:
+		if selected is Place or selected is Transition:
+			diagram.set_id(selected, selected.id + 1)
+	elif event.keycode == Key.KEY_PAGEDOWN:
+		if selected is Place or selected is Transition:
+			diagram.set_id(selected, selected.id - 1)
 
 func update_cursor():
 	if mode == InteractMode.PUT_PLACE:
