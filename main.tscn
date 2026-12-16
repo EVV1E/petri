@@ -10,9 +10,14 @@
 [ext_resource type="Texture2D" uid="uid://b3oxrfh2x83c7" path="res://ui/wire-icon.svg" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://d0uswnlje6ppe" path="res://ui/run-icon.svg" id="7_272bh"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4hl8"]
-bg_color = Color(0.39607844, 0.39607844, 0.39607844, 0.49803922)
-border_color = Color(0.5152233, 0.51522356, 0.5152235, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
+bg_color = Color(0.27314523, 0.27314502, 0.27314505, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0.6117717, 0.6117721, 0.6117717, 0.8156863)
+skew = Vector2(0.15, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w48qg"]
 
 [node name="Main Scene" type="Node" unique_id=1161146588]
 
@@ -34,34 +39,70 @@ script = ExtResource("1_0xm2m")
 
 [node name="Diagram" parent="SubViewportContainer/DiagramViewport" unique_id=1444703970 instance=ExtResource("1_ig7tw")]
 
-[node name="ToolbarContainer" type="MarginContainer" parent="." unique_id=1766717187]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=364877316]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 44.0
+offset_bottom = 82.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
+theme_override_constants/separation = 0
 
-[node name="Toolbar" type="Panel" parent="ToolbarContainer" unique_id=1633098122]
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=1520978197]
+custom_minimum_size = Vector2(0, 39)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_h4hl8")
+theme_override_styles/panel = SubResource("StyleBoxFlat_kek77")
 
-[node name="ModeSwitcher" type="HBoxContainer" parent="ToolbarContainer/Toolbar" unique_id=94602822 node_paths=PackedStringArray("diagram")]
+[node name="MenuBar" type="MenuBar" parent="VBoxContainer/Panel" unique_id=164684060]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 1148.0
+offset_bottom = 39.0
+
+[node name="File" type="PopupMenu" parent="VBoxContainer/Panel/MenuBar" unique_id=1177866696]
+item_count = 3
+item_0/text = "Open"
+item_0/id = 0
+item_1/text = "Save As"
+item_1/id = 1
+item_2/text = "Close"
+item_2/id = 2
+
+[node name="Edit" type="PopupMenu" parent="VBoxContainer/Panel/MenuBar" unique_id=268086216]
+item_count = 1
+item_0/text = "Settings"
+item_0/id = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=266288104]
+custom_maximum_size = Vector2(246, -1)
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/MarginContainer" unique_id=184016746]
+custom_minimum_size = Vector2(232, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_efxa6")
+
+[node name="ModeSwitcher" type="HBoxContainer" parent="VBoxContainer/MarginContainer/Panel2" unique_id=94602822 node_paths=PackedStringArray("diagram")]
 layout_mode = 1
-anchors_preset = 4
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 3.0
-offset_top = -14.0
-offset_right = 146.0
-offset_bottom = 14.0
+offset_left = -103.0
+offset_top = -15.5
+offset_right = 103.0
+offset_bottom = 15.5
+grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_5vw27")
-diagram = NodePath("../../../SubViewportContainer/DiagramViewport/Diagram")
+diagram = NodePath("../../../../SubViewportContainer/DiagramViewport/Diagram")
 
-[node name="SelectMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=1976699517]
+[node name="SelectMode" type="Button" parent="VBoxContainer/MarginContainer/Panel2/ModeSwitcher" unique_id=1976699517]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Select"
@@ -70,7 +111,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("3_h2yge")
 
-[node name="PlaceMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=615859222]
+[node name="PlaceMode" type="Button" parent="VBoxContainer/MarginContainer/Panel2/ModeSwitcher" unique_id=615859222]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Place"
@@ -79,7 +120,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("4_1bvp3")
 
-[node name="TransitionMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=2069070314]
+[node name="TransitionMode" type="Button" parent="VBoxContainer/MarginContainer/Panel2/ModeSwitcher" unique_id=2069070314]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Transition"
@@ -88,7 +129,7 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("5_lquwl")
 
-[node name="WireMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=333372776]
+[node name="WireMode" type="Button" parent="VBoxContainer/MarginContainer/Panel2/ModeSwitcher" unique_id=333372776]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Wire"
@@ -97,11 +138,12 @@ toggle_mode = true
 action_mode = 0
 icon = ExtResource("6_7mycd")
 
-[node name="VSeparator" type="VSeparator" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=219325621]
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/MarginContainer/Panel2/ModeSwitcher" unique_id=219325621]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w48qg")
 
-[node name="RunMode" type="Button" parent="ToolbarContainer/Toolbar/ModeSwitcher" unique_id=2078703168]
+[node name="RunMode" type="Button" parent="VBoxContainer/MarginContainer/Panel2/ModeSwitcher" unique_id=2078703168]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Run"
