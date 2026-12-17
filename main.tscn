@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://d0uswnlje6ppe" path="res://ui/run-icon.svg" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://bla6vn7b5wcvu" path="res://ui/open-icon.svg" id="10_efxa6"]
 [ext_resource type="Texture2D" uid="uid://dvmgkd81uwwp5" path="res://ui/save-icon.svg" id="11_dg77c"]
+[ext_resource type="Texture2D" uid="uid://co1vglvujilqr" path="res://ui/settings-icon.svg" id="12_dg77c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
 bg_color = Color(0.6117717, 0.6117721, 0.6117717, 0.8156863)
@@ -151,7 +152,7 @@ grow_vertical = 2
 [node name="Open" type="Button" parent="MenuItemsContainer/MenuItemsPanel/MenuItems" unique_id=996836662]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-tooltip_text = "Select"
+tooltip_text = "Open"
 theme = ExtResource("4_kek77")
 action_mode = 0
 icon = ExtResource("10_efxa6")
@@ -159,7 +160,7 @@ icon = ExtResource("10_efxa6")
 [node name="Save" type="Button" parent="MenuItemsContainer/MenuItemsPanel/MenuItems" unique_id=1201637969]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-tooltip_text = "Place"
+tooltip_text = "Save"
 theme = ExtResource("4_kek77")
 action_mode = 0
 icon = ExtResource("11_dg77c")
@@ -167,7 +168,7 @@ icon = ExtResource("11_dg77c")
 [node name="Settings" type="Button" parent="MenuItemsContainer/MenuItemsPanel/MenuItems" unique_id=1898506254]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
-tooltip_text = "Transition"
+tooltip_text = "Settings"
 theme = ExtResource("4_kek77")
 action_mode = 0
-icon = ExtResource("5_lquwl")
+icon = ExtResource("12_dg77c")
