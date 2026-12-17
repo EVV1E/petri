@@ -29,13 +29,15 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
-[node name="DiagramViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2076397288]
+[node name="DiagramViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2076397288 node_paths=PackedStringArray("open_file_dialog", "save_file_dialog")]
 disable_3d = true
 handle_input_locally = false
 msaa_2d = 1
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
 script = ExtResource("1_0xm2m")
+open_file_dialog = NodePath("../../OpenFileDialog")
+save_file_dialog = NodePath("../../SaveFileDialog")
 
 [node name="Diagram" parent="SubViewportContainer/DiagramViewport" unique_id=1444703970 instance=ExtResource("1_ig7tw")]
 
@@ -154,7 +156,6 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Open"
 theme = ExtResource("4_kek77")
-action_mode = 0
 icon = ExtResource("10_efxa6")
 
 [node name="Save" type="Button" parent="MenuItemsContainer/MenuItemsPanel/MenuItems" unique_id=1201637969]
@@ -162,7 +163,6 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Save"
 theme = ExtResource("4_kek77")
-action_mode = 0
 icon = ExtResource("11_dg77c")
 
 [node name="Settings" type="Button" parent="MenuItemsContainer/MenuItemsPanel/MenuItems" unique_id=1898506254]
@@ -170,5 +170,21 @@ custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 tooltip_text = "Settings"
 theme = ExtResource("4_kek77")
-action_mode = 0
 icon = ExtResource("12_dg77c")
+
+[node name="OpenFileDialog" type="FileDialog" parent="." unique_id=1965906504]
+title = "Open a File"
+file_mode = 0
+access = 1
+filters = PackedStringArray("*.json")
+use_native_dialog = true
+
+[node name="SaveFileDialog" type="FileDialog" parent="." unique_id=1063379588]
+access = 1
+filters = PackedStringArray("*.json")
+use_native_dialog = true
+
+[connection signal="pressed" from="MenuItemsContainer/MenuItemsPanel/MenuItems/Open" to="SubViewportContainer/DiagramViewport" method="_on_open_pressed"]
+[connection signal="pressed" from="MenuItemsContainer/MenuItemsPanel/MenuItems/Save" to="SubViewportContainer/DiagramViewport" method="_on_save_pressed"]
+[connection signal="file_selected" from="OpenFileDialog" to="SubViewportContainer/DiagramViewport" method="_do_open_schematic"]
+[connection signal="file_selected" from="SaveFileDialog" to="SubViewportContainer/DiagramViewport" method="_do_save_schematic"]

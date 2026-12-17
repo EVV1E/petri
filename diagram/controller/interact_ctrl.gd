@@ -271,12 +271,6 @@ func _on_key_pressed(event: InputEventKey):
 		switch_mode(InteractMode.SELECT)
 	elif event.keycode == Key.KEY_R:
 		switch_mode(InteractMode.RUN)
-	elif event.keycode == Key.KEY_V:
-		var data = diagram.serialize()
-		print(data)
-		
-		var ndiagram = Petri.restart()
-		ndiagram.ready.connect(func(): ndiagram.deserialize(data))
 
 func _on_key_pressed_select_mode(event: InputEventKey):
 	if event.keycode == Key.KEY_BACKSPACE:
