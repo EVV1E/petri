@@ -175,12 +175,12 @@ icon = ExtResource("12_dg77c")
 [node name="OpenFileDialog" type="FileDialog" parent="." unique_id=1965906504]
 title = "Open a File"
 file_mode = 0
-access = 1
+access = 2
 filters = PackedStringArray("*.json")
 use_native_dialog = true
 
 [node name="SaveFileDialog" type="FileDialog" parent="." unique_id=1063379588]
-access = 1
+access = 2
 filters = PackedStringArray("*.json")
 use_native_dialog = true
 

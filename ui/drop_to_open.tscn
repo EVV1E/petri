@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dsjywxgdjd4yg"]
+
+[ext_resource type="Script" uid="uid://ccsxqm0ujx0ro" path="res://ui/drop_to_open.gd" id="1_565j8"]
+[ext_resource type="Texture2D" uid="uid://b7cn48ktjc7qy" path="res://ui/open-icon-large.svg" id="2_w1l7g"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_w48qg"]
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
+[node name="DropToOpenFileDialog" type="AcceptDialog" unique_id=1057849268]
+oversampling_override = 1.0
+title = "Open"
+size = Vector2i(600, 400)
+visible = true
+unresizable = true
+borderless = true
+unfocusable = true
+popup_window = true
+popup_wm_hint = true
+ok_button_text = "Close"
+dialog_hide_on_ok = false
+dialog_close_on_escape = false
+script = ExtResource("1_565j8")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1996228658]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 592.0
+offset_bottom = 351.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=255910554]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=931832764]
+layout_mode = 2
+texture = ExtResource("2_w1l7g")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2048820640]
+layout_mode = 2
+text = "Drop schematic .json files here"
+label_settings = SubResource("LabelSettings_w48qg")
