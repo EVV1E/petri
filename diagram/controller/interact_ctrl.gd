@@ -179,7 +179,7 @@ func _on_right_click(_event: InputEventMouseButton):
 		var mpos = camera.mouse_world_position()
 		var obj = get_object_under(mpos)
 		if obj is Arc:
-			obj.remove_tween()
+			obj.dist = 0
 			force_hover_update()
 
 func _on_mouse_released(event: InputEventMouseButton):
@@ -214,7 +214,7 @@ func _on_mouse_moved(event: InputEventMouseMotion):
 	elif mode == InteractMode.GRAB_VERTEX:
 		diagram.move_vertex(grabbed_vertex, mpos)
 	elif mode == InteractMode.GRAB_ARC:
-		grabbed_arc.set_tween(mpos)
+		grabbed_arc.set_dist_from_point(mpos)
 	elif mode == InteractMode.CONNECT_ARC:
 		arc_vis.end_pos = mpos
 		var end = diagram.get_vertex_under(mpos)

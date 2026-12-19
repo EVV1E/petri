@@ -24,7 +24,10 @@ class_name Arc
 			return
 		weight = val
 		queue_redraw()
-var tween: ArcTween = null
+@export var dist: float = 0: # distance of the center point from the direct line
+	set(val):
+		dist = val
+		rebuild_curve()
 var hovered: bool = false:
 	set(val):
 		hovered = val
@@ -54,19 +57,11 @@ func _process(delta: float) -> void:
 func get_curve():
 	return path.curve
 
-func set_tween(pos: Vector2):
-	if tween == null:
-		tween = ArcTween.new()
-		tween.set_script("res://diagram/arc/arc_tween.gd")
-		add_child(tween)
-	tween.position = pos
-	rebuild_curve()
-
-func remove_tween():
-	if tween == null:
-		return
-	tween.queue_free()
-	tween = null
+func set_dist_from_point(pos: Vector2):
+	var dir = (end.position - start.position).normalized()
+	var per = dir.rotated(PI/2)
+	dist = (pos - start.position).dot(per)
+	
 	rebuild_curve()
 
 func rebuild_curve():
@@ -80,17 +75,12 @@ func rebuild_curve():
 	if end != null:
 		pos3 = end.position
 	
-	var pos2: Vector2 = lerp(pos1, pos3, 0.5)
-	if tween != null:
-		pos2 = tween.position
+	var dir = (pos3 - pos1).normalized()
+	var per = dir.rotated(PI/2)
+	var pos2 = pos1.lerp(pos3, 0.5) + dist * per
 	
 	var diff = pos1 - pos3
 	var e = diff / 4
-	
-	#var diff1 = pos1 - pos2 # ease based on directions
-	#var diff2 = pos2 - pos3
-	#var e = (diff1.normalized() + diff2.normalized()) / 2
-	#e *= (diff1.abs() + diff2.abs()) / 2
 	
 	var curve = Curve2D.new()
 	curve.add_point(pos1)

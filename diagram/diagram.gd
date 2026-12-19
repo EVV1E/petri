@@ -126,13 +126,8 @@ func _serialize_arc(arc: Arc) -> Dictionary:
 		"transition": transition.id,
 		"p2t": p2t,
 		"weight": arc.weight,
+		"dist": arc.dist
 	}
-	
-	if arc.tween != null:
-		data["tween"] = [
-			arc.tween.position.x,
-			arc.tween.position.y,
-		]
 	
 	return data
 
@@ -187,13 +182,10 @@ func _deserialize_arc(data: Dictionary) -> bool:
 		push_error("Arc JSON: weight field invalid")
 		return false
 	
-	var tween: Vector2 = Vector2.INF
-	var tw = data.get("tween")
-	if tw != null:
-		if typeof(tw) != TYPE_ARRAY or tw.size() != 2:
-			push_error("Arc JSON: tween field invalid")
-			return false
-		tween = Vector2(tw[0], tw[1])
+	var dist = data.get("dist")
+	if typeof(dist) != TYPE_FLOAT:
+		push_error("Arc JSON: dist field invalid or missing")
+		return false
 	
 	var start: Vertex
 	var end: Vertex
@@ -206,9 +198,8 @@ func _deserialize_arc(data: Dictionary) -> bool:
 	
 	var arc = connect_arc(start, end)
 	if arc != null:
-		if tween.is_finite():
-			arc.set_tween(tween)
 		arc.weight = weight
+		arc.dist = dist
 	
 	return true
 
